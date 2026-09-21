@@ -108,7 +108,7 @@ namespace NzbDrone.Core.Parser
             //Based on category
             if (result.Quality == Quality.Unknown && categories != null)
             {
-                if (categories.Any(x => x >= 3000 && x < 4000))
+                if (categories.Any(x => x == 103130 || (x >= 3000 && x < 4000)))
                 {
                     result.Quality = Quality.UnknownAudio;
                     result.QualityDetectionSource = QualityDetectionSource.Category;

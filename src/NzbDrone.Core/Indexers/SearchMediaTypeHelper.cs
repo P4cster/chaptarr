@@ -54,12 +54,12 @@ namespace NzbDrone.Core.Indexers
 
         private static bool IsAudiobookCategory(int category)
         {
-            return category >= 3000 && category < 4000;
+            return category == 103130 || (category >= 3000 && category < 4000);
         }
 
         private static bool IsEbookCategory(int category)
         {
-            return category >= 7000 && category < 8000;
+            return category == 107100 || (category >= 7000 && category < 8000);
         }
     }
 }

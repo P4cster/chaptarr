@@ -649,7 +649,7 @@ namespace Chaptarr.Api.V1.Indexers
             if (categories != null && categories.Count > 0)
             {
                 // Prefer audiobook when both are present
-                if (categories.Any(c => c == 3030 || (c >= 3000 && c < 4000)))
+                if (categories.Any(c => c == 103130 || c == 3030 || (c >= 3000 && c < 4000)))
                 {
                     return "audiobook";
                 }
