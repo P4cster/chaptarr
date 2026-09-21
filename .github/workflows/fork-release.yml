@@ -1,0 +1,142 @@
+name: Fork release (build, isolate, then optionally publish)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full reviewed SHA of the selected release branch
+        required: true
+        type: string
+      version:
+        description: Immutable version tag (fork-v0.9.958-german.1)
+        required: true
+        type: string
+      publish:
+        description: Publish only after independent review and source/privacy/license approval
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: fork-ghcr-release
+  cancel-in-progress: false
+env:
+  RELEASE_VERSION: ${{ inputs.version }}
+  EXPECTED_SHA: ${{ inputs.expected_sha }}
+  PUBLISH: ${{ inputs.publish }}
+  IMAGE: ghcr.io/p4cster/chaptarr
+jobs:
+  build-test:
+    if: github.repository == 'P4cster/chaptarr' && github.ref == 'refs/heads/release/german-library-sanitized'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate immutable input and packaging contracts
+        run: |
+          python3 build-tools/fork-release/validate.py
+          python3 -m unittest discover -s build-tools/fork-release -p 'test_*.py'
+          python3 build-tools/fork-release/scan.py
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: 10.0.401
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 20.11.1
+      - name: Full backend build and Core regression
+        run: |
+          mkdir -p release-evidence
+          dotnet build src/Chaptarr.sln -c Release -m:1 -p:WarningsNotAsErrors=NU1902
+          dotnet test src/Chaptarr.Core.Test/Chaptarr.Core.Test.csproj -c Release -m:1 -p:WarningsNotAsErrors=NU1902 --logger 'trx;LogFileName=core.trx' --results-directory release-evidence
+      - name: Full frontend and baseline-aware lint
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund yarn@1.22.19
+          export PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH"
+          yarn install --frozen-lockfile --non-interactive
+          yarn typecheck
+          yarn build
+          python3 build-tools/fork-release/lint-baseline.py
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+      - name: Archive exact corresponding application source
+        run: |
+          git diff --exit-code
+          git diff --cached --exit-code
+          mkdir -p release-source
+          git archive --format=tar.gz --prefix=chaptarr/ HEAD > release-source/source.tar.gz
+          git rev-parse HEAD > release-source/revision.txt
+      - name: Build once and load complete linux/amd64 image
+        uses: docker/build-push-action@ca052bb54ab0790a636c9b5f226502c73d547a25
+        with:
+          context: .
+          file: Dockerfile.build
+          platforms: linux/amd64
+          load: true
+          push: false
+          tags: chaptarr-fork:test
+          provenance: false
+          build-args: |
+            SOURCE_REVISION=${{ github.sha }}
+            RELEASE_VERSION=${{ inputs.version }}
+      - name: Smoke exact loaded image in network-none namespace
+        run: python3 build-tools/fork-release/smoke.py chaptarr-fork:test
+      - name: Export the tested image, never rebuild for publication
+        if: inputs.publish
+        run: |
+          mkdir -p tested-image
+          docker save chaptarr-fork:test -o tested-image/image.tar
+          python3 build-tools/fork-release/image_record.py record tested-image
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: inputs.publish
+        with:
+          name: tested-image-${{ github.sha }}
+          path: tested-image/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: release-evidence-${{ github.sha }}
+          path: release-evidence/
+          retention-days: 7
+          if-no-files-found: error
+  publish:
+    needs: build-test
+    if: inputs.publish && vars.FORK_PUBLICATION_APPROVED == 'true'
+    environment: fork-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 build-tools/fork-release/validate.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: tested-image-${{ github.sha }}
+          path: tested-image
+      - name: Load and verify exact tested artifact
+        run: |
+          python3 build-tools/fork-release/image_record.py verify tested-image
+          docker load -i tested-image/image.tar
+          python3 build-tools/fork-release/image_record.py loaded tested-image
+      - name: Publish immutable tags and verify digest and config identity
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+        run: python3 build-tools/fork-release/publish.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: published-digest-${{ github.sha }}
+          path: release-evidence/published.json
+          retention-days: 7
+          if-no-files-found: error

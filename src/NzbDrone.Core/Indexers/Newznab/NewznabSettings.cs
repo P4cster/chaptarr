@@ -37,6 +37,7 @@ namespace NzbDrone.Core.Indexers.Newznab
 
         public NewznabSettingsValidator()
         {
+            Include(new ManualCategoryRangesValidator());
             RuleFor(c => c).Custom((c, context) =>
             {
                 if (c.Categories.Empty())
@@ -82,7 +83,7 @@ namespace NzbDrone.Core.Indexers.Newznab
         [FieldDefinition(2, Label = "API Key", Privacy = PrivacyLevel.ApiKey)]
         public string ApiKey { get; set; }
 
-        [FieldDefinition(3, Label = "Categories", Type = FieldType.Select, SelectOptionsProviderAction = "newznabCategories", HelpText = "Select every category this indexer should search. At search time Chaptarr routes by media type — audiobook searches use only your selected Audio (3000-3999) categories, ebook searches use only your selected Books (7000-7999) categories.")]
+        [FieldDefinition(3, Label = "Categories", Type = FieldType.Select, SelectOptionsProviderAction = "newznabCategories", HelpText = "Select categories to search. Automatic book routing uses standard Audio (3000-3999) or Books (7000-7999). Custom IDs >=100000 require caps names of at most 64 characters: Audio/Audiobook, Books or Books/Ebook, optionally with a two-letter language suffix after Audiobook or Books (for example Audio/Audiobook - DE or Books - DE/Ebook, not Books/Ebook - DE). Unknown or conflicting custom categories are skipped. Enable manual category ranges below to override classification for this indexer. Both modes preserve native IDs and search only selected categories; no match means no book request. Author searches and RSS retain all selected categories. Broad categories do not guarantee release contents; normal matching still applies.")]
         public IEnumerable<int> Categories { get; set; }
 
         [FieldDefinition(4, Type = FieldType.Number, Label = "Early Download Limit", HelpText = "Time before release date Chaptarr will download from this indexer, empty is no limit", Unit = "days", Advanced = true)]
@@ -138,6 +139,15 @@ namespace NzbDrone.Core.Indexers.Newznab
                 }
             }
         }
+
+        [FieldDefinition(9, Type = FieldType.Checkbox, Label = "Use Manual Category Ranges", HelpText = "Override automatic category classification for book searches on this indexer only. Only selected Categories within the matching range are searched. Author searches and RSS still use all selected categories.")]
+        public bool UseManualCategoryRanges { get; set; }
+
+        [FieldDefinition(10, Label = "Audiobook Category Ranges", HelpText = "Inclusive positive category IDs or ranges, separated by commas (for example 42-60, 73). Only used in manual mode. Empty means no audiobook book requests. Audio and ebook ranges must not overlap.")]
+        public string AudiobookCategoryRanges { get; set; }
+
+        [FieldDefinition(11, Label = "Ebook Category Ranges", HelpText = "Inclusive positive category IDs or ranges, separated by commas (for example 80-90, 100). Only used in manual mode. Empty means no ebook book requests. No matching selected category means no request, never an unrestricted search. Ranges do not guarantee release contents; normal matching still applies.")]
+        public string EbookCategoryRanges { get; set; }
 
         // If you add more fields here, keep TorznabSettings field indexes in sync.
         public virtual NzbDroneValidationResult Validate()

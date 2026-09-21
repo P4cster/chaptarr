@@ -977,7 +977,7 @@ namespace NzbDrone.Core.MetadataSource.BookInfo
                 foreach (var v5Book in v5Response.Books.Where(book => book != null))
                 {
                     // Create audiobook instance
-                    var audiobookInstance = ConvertV5BookToDomain(v5Book, author, BookMediaType.Audiobook);
+                    var audiobookInstance = ConvertV5BookToDomain(v5Book, author, GetRawDescriptionWorkId(v5Book), BookMediaType.Audiobook);
                     audiobookInstance.BaseBookId ??= v5Book.BaseBookId ?? v5Book.Id;
                     if (audiobookInstance.Editions.Any())
                     {
@@ -986,7 +986,7 @@ namespace NzbDrone.Core.MetadataSource.BookInfo
                     }
 
                     // Create ebook instance
-                    var ebookInstance = ConvertV5BookToDomain(v5Book, author, BookMediaType.Ebook);
+                    var ebookInstance = ConvertV5BookToDomain(v5Book, author, GetRawDescriptionWorkId(v5Book), BookMediaType.Ebook);
                     ebookInstance.BaseBookId ??= v5Book.BaseBookId ?? v5Book.Id;
                     if (ebookInstance.Editions.Any())
                     {
@@ -1472,7 +1472,7 @@ namespace NzbDrone.Core.MetadataSource.BookInfo
             }
         }
 
-        private Book ConvertV5BookToDomain(V5.V5Book v5Book, Author author, BookMediaType? mediaType = null)
+        private Book ConvertV5BookToDomain(V5.V5Book v5Book, Author author, string descriptionWorkId, BookMediaType? mediaType = null)
         {
             // BaseBookId must be provider-based. Never fall back to local row IDs (workId).
             // If base_book_id is missing, fall back to the provider-prefixed book/work id.
@@ -1724,6 +1724,15 @@ namespace NzbDrone.Core.MetadataSource.BookInfo
             else
             {
                 book.Editions = new List<Edition>();
+            }
+
+            // Exact canonical work enrichment only; never write fallback text into an edition.
+            if (string.IsNullOrWhiteSpace(book.Overview) &&
+                book.Editions.All(edition => string.IsNullOrWhiteSpace(edition.Overview)) &&
+                _hardcoverSearchClient is IHardcoverDescriptionClient descriptionClient)
+            {
+                book.Overview = descriptionClient.GetDescription(descriptionWorkId);
+                book.IsOverviewFallback = !string.IsNullOrWhiteSpace(book.Overview);
             }
 
             // If the V5 book doesn't have a book-level publication date, infer it from editions.
@@ -5322,6 +5331,7 @@ namespace NzbDrone.Core.MetadataSource.BookInfo
         private Tuple<string, Book, List<Author>> MapV5WorkResponse(V5Resource.V5WorkResponse v5Response, string foreignBookId, BookMediaType mediaType)
         {
             _logger.Debug("Mapping canonical V5 work response for {0}", foreignBookId);
+            var descriptionWorkId = GetRawDescriptionWorkId(v5Response?.Work);
             var work = PrepareCanonicalV5Work(v5Response);
             var mappedAuthors = MapV5WorkAuthors(v5Response.Authors);
             var primaryAuthor = mappedAuthors.FirstOrDefault();
@@ -5330,7 +5340,7 @@ namespace NzbDrone.Core.MetadataSource.BookInfo
                 throw new BookInfoException($"V5 work response contained no authors for '{foreignBookId}' (workId={work.Id ?? "unknown"})");
             }
 
-            var book = ConvertV5BookToDomain(work, primaryAuthor, mediaType);
+            var book = ConvertV5BookToDomain(work, primaryAuthor, descriptionWorkId, mediaType);
             if (book.Editions?.Any() != true)
             {
                 throw new BookInfoException($"No editions found for work {foreignBookId}");
@@ -5353,6 +5363,7 @@ namespace NzbDrone.Core.MetadataSource.BookInfo
                 return new List<Book>();
             }
 
+            var descriptionWorkId = GetRawDescriptionWorkId(v5Response.Work);
             var work = PrepareCanonicalV5Work(v5Response);
             if (work.Editions?.Any(e => e != null) != true)
             {
@@ -5373,12 +5384,57 @@ namespace NzbDrone.Core.MetadataSource.BookInfo
                 }
                 .Select(mediaType =>
                 {
-                    var book = ConvertV5BookToDomain(work, primaryAuthor, mediaType);
+                    var book = ConvertV5BookToDomain(work, primaryAuthor, descriptionWorkId, mediaType);
                     book.AnyEditionOk = true;
                     return book;
                 })
                 .Where(book => book.Editions?.Any() == true)
                 .ToList();
+        }
+
+        // Description lookup alone requires the original canonical token. Do not use
+        // ProviderIds or the matching helpers here: both coerce/trim legacy aliases.
+        // Capture before PrepareCanonicalV5Work, which can also repair legacy IDs.
+        private static string GetRawDescriptionWorkId(V5.V5Book work)
+        {
+            if (work == null)
+            {
+                return null;
+            }
+
+            var candidate = work.HardcoverBookId ?? work.LegacyHardcoverWorkId;
+            if (candidate == null)
+            {
+                foreach (var map in new object[] { work.ProviderIdsAllCamel, work.ProviderIdsAllSnake, work.LegacyProviderIdsCamel, work.LegacyProviderIds })
+                {
+                    foreach (var key in new[] { "hc", "hardcover" })
+                    {
+                        object raw = null;
+                        if (map is Dictionary<string, List<string>> lists && lists.TryGetValue(key, out var listValue)) raw = listValue;
+                        else if (map is Dictionary<string, object> objects && objects.TryGetValue(key, out var objectValue)) raw = objectValue;
+                        else if (map is Dictionary<string, string> strings && strings.TryGetValue(key, out var stringValue)) raw = stringValue;
+
+                        // Inspect only the first non-null token. Never coerce a container or
+                        // scalar, or skip an invalid identity to find a later valid one.
+                        if (raw is JArray array) raw = array.FirstOrDefault(value => value.Type != JTokenType.Null);
+
+                        candidate = raw switch
+                        {
+                            null => null,
+                            string text => text,
+                            List<string> values => values.FirstOrDefault(value => value != null),
+                            JValue value when value.Type == JTokenType.String => value.Value<string>(),
+                            _ => string.Empty // Non-string identifiers are not canonical source tokens.
+                        };
+                        if (candidate != null) break;
+                    }
+
+                    if (candidate != null) break;
+                }
+            }
+
+            candidate ??= work.Id;
+            return HardcoverSearchClient.TryParseDescriptionWorkId(candidate, out _) ? candidate : null;
         }
 
         private static V5.V5Book PrepareCanonicalV5Work(V5Resource.V5WorkResponse v5Response)

@@ -45,6 +45,9 @@ namespace NzbDrone.Common.Http
         public bool AllowAutoRedirect { get; set; }
         public bool ConnectionKeepAlive { get; set; }
         public bool LogResponseContent { get; set; }
+        // Opt-in for authenticated requests whose response bodies may echo sensitive data.
+        // Overrides body logging without changing diagnostics for other requests.
+        public bool SuppressResponseContent { get; set; }
         public bool LogHttpError { get; set; }
         public Dictionary<string, string> Cookies { get; private set; }
         public bool StoreRequestCookie { get; set; }

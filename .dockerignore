@@ -15,4 +15,9 @@ backup-*
 *.db
 *.db-*
 *.log
+**/obj
+**/bin
+release-evidence
+tested-image
+.gitmodules
 

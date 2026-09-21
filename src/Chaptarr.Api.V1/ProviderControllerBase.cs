@@ -177,8 +177,17 @@ namespace Chaptarr.Api.V1
             {
                 Validate(definition, includeWarnings);
             }
+            else if (validate)
+            {
+                ValidateDisabledProviderSettings(definition);
+            }
 
             return definition;
+        }
+
+        protected virtual void ValidateDisabledProviderSettings(TProviderDefinition definition)
+        {
+            // Most providers allow incomplete settings while disabled.
         }
 
         [RestDeleteById]

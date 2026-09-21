@@ -1,6 +1,7 @@
 using Chaptarr.Http;
 using FluentValidation;
 using NzbDrone.Core.Indexers;
+using NzbDrone.Core.Indexers.Newznab;
 using NzbDrone.Core.Validation;
 
 namespace Chaptarr.Api.V1.Indexers
@@ -16,6 +17,16 @@ namespace Chaptarr.Api.V1.Indexers
         {
             SharedValidator.RuleFor(c => c.Priority).InclusiveBetween(1, 50);
             SharedValidator.RuleFor(c => c.DownloadClientId).SetValidator(downloadClientExistsValidator);
+        }
+
+        protected override void ValidateDisabledProviderSettings(IndexerDefinition definition)
+        {
+            if (definition.Settings is NewznabSettings settings)
+            {
+                // Range syntax and cross-medium ambiguity are invalid even on disabled indexers.
+                // Leave unrelated incomplete settings and other provider types unchanged.
+                VerifyValidationResult(new ManualCategoryRangesValidator().Validate(settings), false);
+            }
         }
     }
 }

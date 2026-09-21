@@ -19,7 +19,7 @@ namespace NzbDrone.Core.MetadataSource.Hardcover
         List<object> Search(string query);
     }
 
-    public class HardcoverSearchClient : IHardcoverSearchClient
+    public partial class HardcoverSearchClient : IHardcoverSearchClient, IHardcoverDescriptionClient
     {
         private readonly IHttpClient _httpClient;
         private readonly IConfigService _configService;

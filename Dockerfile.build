@@ -2,14 +2,14 @@
 
 ###### node stage ######
 # Use a pinned Node image instead of curl|bash installers.
-FROM node:20.11.1-bookworm-slim AS node
-RUN npm install -g yarn@1.22.22 --force
+FROM node:20.11.1-bookworm-slim@sha256:357deca6eb61149534d32faaf5e4b2e4fa3549c2be610ee1019bf340ea8c51ec AS node
+RUN npm install -g yarn@1.22.19 --force
 
 ###### mp4v2 stage ######
 FROM sandreas/mp4v2:2.1.1@sha256:c186cccc63b69a428be6a60359c29aff84bfacbd8597a4237038c7ccd7628a2d AS mp4v2
 
 ###### deps stage ######
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS deps
+FROM mcr.microsoft.com/dotnet/sdk:10.0.401@sha256:2fa828c68761b1b8c23d7662dc134421b9d3b59fe1425fdbc80804e390cdb24d AS deps
 WORKDIR /src
 
 # Copy Node + Yarn from the official Node image (avoids curl|bash installers).
@@ -43,16 +43,25 @@ RUN yarn build
 # Back‑end build with NuGet cache (limit to linux-x64 + disable parallel for stability)
 ARG RUNTIME_ID=linux-x64
 RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
-    dotnet restore src/Chaptarr.NoTests.sln -r ${RUNTIME_ID} --disable-parallel --nologo /p:RestoreUseStaticGraphEvaluation=true
+    dotnet restore src/Chaptarr.NoTests.sln -r ${RUNTIME_ID} --disable-parallel --nologo /p:RestoreUseStaticGraphEvaluation=true /p:WarningsNotAsErrors=NU1902
 
 RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
-    dotnet publish src/NzbDrone.Console/Chaptarr.Console.csproj -c Release -f net10.0 -r ${RUNTIME_ID} --self-contained false -o /app --no-restore /p:EnableWindowsTargeting=true /p:RunAnalyzersDuringBuild=false /p:RunCodeAnalysis=false /p:PublishSingleFile=false --nologo
+    dotnet publish src/NzbDrone.Console/Chaptarr.Console.csproj -c Release -f net10.0 -r ${RUNTIME_ID} --self-contained false -o /app --no-restore /p:EnableWindowsTargeting=true /p:RunAnalyzersDuringBuild=false /p:RunCodeAnalysis=false /p:PublishSingleFile=false /p:WarningsNotAsErrors=NU1902 --nologo
 
 # Copy UI output to final app directory
 RUN mkdir -p /app/UI && cp -r _output/UI/* /app/UI/
 
 ###### runtime stage ######
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:6a94333d37514e385650a3c81a55e5350b67253dbe136e9cf17e499c35606a8c
+ARG SOURCE_REVISION
+ARG RELEASE_VERSION
+LABEL org.opencontainers.image.source="https://github.com/P4cster/chaptarr" \
+      org.opencontainers.image.revision="${SOURCE_REVISION}" \
+      org.opencontainers.image.version="${RELEASE_VERSION}" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.title="P4cster Chaptarr AI-assisted German-library test fork"
+COPY LICENSE COPYRIGHT.md FORK_RELEASE.md /usr/share/doc/chaptarr/
+COPY release-source/ /usr/share/chaptarr/source/
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
     set -eux; \

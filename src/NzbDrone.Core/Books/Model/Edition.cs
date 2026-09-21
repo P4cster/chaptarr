@@ -236,6 +236,8 @@ namespace NzbDrone.Core.Books
 
         public override void UseDbFieldsFrom(Edition other)
         {
+            // Missing provider text is not a request to erase an existing description.
+            Overview = string.IsNullOrWhiteSpace(Overview) ? other.Overview : Overview;
             Id = other.Id;
             BookId = other.BookId;
             Book = other.Book;

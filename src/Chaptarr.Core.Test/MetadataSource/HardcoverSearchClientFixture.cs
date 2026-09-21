@@ -14,7 +14,7 @@ using NzbDrone.Core.MetadataSource.Hardcover;
 namespace Chaptarr.Core.Test.MetadataSource
 {
     [TestFixture]
-    public class HardcoverSearchClientFixture
+    public partial class HardcoverSearchClientFixture
     {
         private const string EmptySearchPayload = @"{
             ""data"": {
@@ -148,12 +148,15 @@ namespace Chaptarr.Core.Test.MetadataSource
 
         private class ConfigServiceProxy : DispatchProxy
         {
+            public bool Enabled { get; set; } = true;
+            public string Token { get; set; } = "test-token";
+
             protected override object Invoke(MethodInfo targetMethod, object[] args)
             {
                 return targetMethod?.Name switch
                 {
-                    "get_HardcoverEnabled" => true,
-                    "get_HardcoverApiToken" => "test-token",
+                    "get_HardcoverEnabled" => Enabled,
+                    "get_HardcoverApiToken" => Token,
                     _ => throw new NotImplementedException($"Test proxy does not implement {targetMethod?.Name}")
                 };
             }
@@ -168,6 +171,26 @@ namespace Chaptarr.Core.Test.MetadataSource
         private static HttpResponse JsonResponse(HttpRequest request, string content, HttpStatusCode statusCode = HttpStatusCode.OK)
         {
             return new HttpResponse(request, new HttpHeader { ContentType = "application/json" }, content, statusCode);
+        }
+
+        [Test]
+        public void description_lookup_uses_exact_work_id_and_caches_success()
+        {
+            var http = new RecordingHttpClient(request => JsonResponse(request,
+                "{\"data\":{\"books\":[{\"id\":463439,\"description\":\"Work description\"}]}}"));
+            var client = CreateClient(http);
+            Assert.That(client.GetDescription("hc:463439"), Is.EqualTo("Work description"));
+            Assert.That(client.GetDescription("hc:463439"), Is.EqualTo("Work description"));
+            Assert.That(http.Requests, Has.Count.EqualTo(1));
+            var request = http.Requests.Single();
+            using var payload = JsonDocument.Parse(Encoding.UTF8.GetString(request.ContentData));
+            Assert.That(payload.RootElement.GetProperty("variables").GetProperty("id").GetInt32(), Is.EqualTo(463439));
+            Assert.That(payload.RootElement.GetProperty("query").GetString(), Does.Contain("books(where: {id: {_eq: $id}}, limit: 1)").And.Not.Contain("search("));
+            Assert.That(request.RequestTimeout, Is.EqualTo(TimeSpan.FromSeconds(8)));
+            Assert.That(request.AllowAutoRedirect, Is.False, "never forward the bearer credential through a redirect");
+            Assert.That(request.SuppressHttpError, Is.True, "optional provider errors must not be logged by the shared HTTP client");
+            Assert.That(request.LogHttpError, Is.False);
+            Assert.That(request.LogResponseContent, Is.False);
         }
 
         [Test]

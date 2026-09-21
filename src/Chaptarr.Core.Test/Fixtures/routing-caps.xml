@@ -1,0 +1,15 @@
+<!-- Authored synthetic parser fixture; not a provider response. -->
+<caps>
+  <server title="Synthetic Indexer" />
+  <limits default="250" max="500" />
+  <searching>
+    <search available="yes" supportedParams="q" />
+    <book-search available="yes" supportedParams="q,author,publisher" />
+  </searching>
+  <categories>
+    <category id="3000" name="Audio"><subcat id="3030" name="Audio/Audiobook" /></category>
+    <category id="7000" name="Books"><subcat id="7020" name="Books/EBook" /></category>
+    <category id="103130" name="Audio/Audiobook - DE" />
+    <category id="107100" name="Books - DE" />
+  </categories>
+</caps>

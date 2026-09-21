@@ -1,0 +1,10 @@
+FROM mcr.microsoft.com/playwright:v1.58.2-noble@sha256:6446946a1d9fd62d9ae501312a2d76a43ee688542b21622056a372959b65d63d
+RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
+WORKDIR /tests
+COPY build-tools/fork-release/browser/package*.json ./browser/
+RUN npm ci --prefix browser --ignore-scripts --no-audit --no-fund
+COPY build-tools/fork-release/api_check.py ./
+COPY build-tools/fork-release/browser/check.cjs ./browser/
+COPY src/Chaptarr.Core.Test/Fixtures/description-work.json ./description-work.json
+ENV PYTHONDONTWRITEBYTECODE=1
+ENTRYPOINT ["python3", "/tests/api_check.py"]

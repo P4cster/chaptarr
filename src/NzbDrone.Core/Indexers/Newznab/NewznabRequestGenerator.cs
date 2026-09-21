@@ -67,7 +67,22 @@ namespace NzbDrone.Core.Indexers.Newznab
         public virtual IndexerPageableRequestChain GetSearchRequests(BookSearchCriteria searchCriteria)
         {
             var pageableRequests = new IndexerPageableRequestChain();
-            var searchCategories = SearchMediaTypeHelper.FilterCategoriesForMediaType(Settings.Categories, SearchMediaTypeHelper.GetRequestedMediaType(searchCriteria));
+            var mediaType = SearchMediaTypeHelper.GetRequestedMediaType(searchCriteria);
+            if (!mediaType.HasValue)
+            {
+                NLog.LogManager.GetCurrentClassLogger().Warn("Skipping indexer book search: a single book media type is required; no book request was sent.");
+                return pageableRequests;
+            }
+
+            var capabilities = _capabilitiesProvider.GetCapabilities(Settings, ProxyId);
+            var searchCategories = Settings.UseManualCategoryRanges
+                ? ManualCategoryRanges.Filter(Settings.Categories, mediaType, Settings.AudiobookCategoryRanges, Settings.EbookCategoryRanges)
+                : SearchMediaTypeHelper.FilterCategoriesForMediaType(Settings.Categories, mediaType, capabilities?.Categories);
+            if (searchCategories.Count == 0)
+            {
+                NLog.LogManager.GetCurrentClassLogger().Warn("Skipping indexer book search: no selected categories match {0}. Check selected categories and manual category ranges when enabled, or standard/caps-advertised categories in automatic mode; no book request was sent.", mediaType);
+                return pageableRequests;
+            }
 
             if (SupportsBookSearch)
             {

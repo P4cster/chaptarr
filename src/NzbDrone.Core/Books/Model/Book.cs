@@ -42,6 +42,12 @@ namespace NzbDrone.Core.Books
         public string Subtitle { get; set; }
         public string OriginalTitle { get; set; }
         public string Overview { get; set; }
+
+        // Transient provenance on remote metadata, not a persisted language/source setting.
+        [MemberwiseEqualityIgnore]
+        [JsonIgnore]
+        [Newtonsoft.Json.JsonIgnore]
+        public bool IsOverviewFallback { get; set; }
         public DateTime? ReleaseDate { get; set; }
         public List<Links> Links { get; set; }
         public List<string> Genres { get; set; }
@@ -332,6 +338,11 @@ namespace NzbDrone.Core.Books
 
         public override void UseDbFieldsFrom(Book other)
         {
+            if (string.IsNullOrWhiteSpace(Overview) || (IsOverviewFallback && !string.IsNullOrWhiteSpace(other.Overview)))
+            {
+                Overview = other.Overview;
+            }
+
             Id = other.Id;
             AuthorId = other.AuthorId;
             AudiobookMonitored = other.AudiobookMonitored;

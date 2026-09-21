@@ -1,0 +1,45 @@
+{
+  "work": {
+    "id": "hc:463439",
+    "title": "Synthetic Library Work",
+    "hardcoverBookId": "hc:463439",
+    "goodreadsWorkId": "gr:48382891",
+    "hasAudiobook": true,
+    "hasEbook": true,
+    "editions": [
+      {
+        "id": "gr:229993331",
+        "bookId": "hc:463439",
+        "title": "Synthetisches Testbuch",
+        "format": "Audiobook",
+        "readingFormatId": 2,
+        "languageCode": "deu",
+        "narratorNames": ["Synthetic Narrator"],
+        "durationSeconds": 3600,
+        "publicationDate": "2020-01-01"
+      },
+      {
+        "id": "gr:900002",
+        "bookId": "hc:463439",
+        "title": "Synthetic Test Ebook",
+        "format": "Ebook",
+        "readingFormatId": 3,
+        "languageCode": "eng",
+        "publicationDate": "2020-01-01"
+      }
+    ]
+  },
+  "authors": [
+    {
+      "name": "Synthetic Author",
+      "role": "Author",
+      "providerIds": {"hc": "hc:85052", "gr": "gr:4192148"},
+      "providerIdsAll": {"hc": ["hc:85052"], "gr": ["gr:4192148"]}
+    }
+  ],
+  "series": [],
+  "editions": [
+    {"id":"gr:229993331","bookId":"hc:463439","title":"Synthetisches Testbuch","format":"Audiobook","readingFormatId":2,"languageCode":"deu","narratorNames":["Synthetic Narrator"],"durationSeconds":3600,"publicationDate":"2020-01-01"},
+    {"id":"gr:900002","bookId":"hc:463439","title":"Synthetic Test Ebook","format":"Ebook","readingFormatId":3,"languageCode":"eng","publicationDate":"2020-01-01"}
+  ]
+}

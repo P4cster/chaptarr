@@ -1,3 +1,13 @@
+> P4cster's experimental, AI-assisted German-library test fork (modified September 2026).
+> Not an official Chaptarr release; no upstream endorsement or production readiness is implied.
+> Adds exact-work-ID Hardcover description fallback (text can be English), preservation of existing
+> German text, and opt-in/per-indexer ebook/audiobook category routing. It does not add German
+> original-blurb retrieval, translation, or new cover search. Development, packaging and tests were
+> AI-assisted; independent human release approval and personal testing remain required.
+> Fork image/source, verification limits and release instructions: [FORK_RELEASE.md](FORK_RELEASE.md).
+> The upstream README below is retained for attribution; its DockerHub/release claims describe
+> upstream, not this fork. Use only an explicitly reviewed fork GHCR digest for fork testing.
+
 <div align="center">
 
 <img src="Logo/chaptarr.png" width="160" alt="Chaptarr logo">

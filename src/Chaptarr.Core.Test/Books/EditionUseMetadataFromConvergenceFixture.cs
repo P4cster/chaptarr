@@ -8,6 +8,21 @@ namespace Chaptarr.Core.Test.Books
     [TestFixture]
     public class EditionUseMetadataFromConvergenceFixture
     {
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase(" \t")]
+        public void empty_refresh_preserves_german_description(string incoming)
+        {
+            var local = new Edition { Overview = "Deutsche Beschreibung", Language = "de" };
+            var remote = new Edition { Overview = incoming, Language = "de" };
+            var copy = RefreshEntityCopy.CloneEdition(remote);
+            copy.UseDbFieldsFrom(local);
+            local.UseMetadataFrom(copy);
+            Assert.That(local.Overview, Is.EqualTo("Deutsche Beschreibung"));
+            Assert.That(copy.Overview, Is.EqualTo(local.Overview), "repeat refresh must compare equal");
+            Assert.That(remote.Overview, Is.EqualTo(incoming), "shared remote snapshot must not mutate");
+        }
+
         [Test]
         public void use_metadata_from_should_converge_on_api_blob()
         {

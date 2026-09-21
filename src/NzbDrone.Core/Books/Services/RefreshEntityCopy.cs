@@ -126,6 +126,7 @@ namespace NzbDrone.Core.Books
                 Title = source.Title,
                 Subtitle = source.Subtitle,
                 OriginalTitle = source.OriginalTitle,
+                IsOverviewFallback = source.IsOverviewFallback,
                 Overview = source.Overview,
                 ReleaseDate = source.ReleaseDate,
                 Links = source.Links?.Select(l => new Links { Url = l.Url, Name = l.Name }).ToList() ?? new List<Links>(),

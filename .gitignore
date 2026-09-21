@@ -1,4 +1,7 @@
 # Build outputs
+/release-evidence/
+/release-source/
+/tested-image/
 _output/
 _tests/
 _artifacts/
