@@ -14,6 +14,19 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def docker(*args):return subprocess.check_output(['docker',*map(str,args)],text=True).strip()
 
+def write_config(config, port):
+    """Provision only a new disposable instance; never race lazy key generation."""
+    import secrets
+    import xml.etree.ElementTree as ET
+    values = {'BindAddress':'127.0.0.1', 'Port':str(port), 'ApiKey':secrets.token_hex(16),
+              'EnableSsl':'False', 'LaunchBrowser':'False', 'UpdateAutomatically':'False',
+              'AuthenticationMethod':'External', 'AuthenticationRequired':'DisabledForLocalAddresses',
+              'LogLevel':'Off', 'LogSql':'False', 'AnalyticsEnabled':'False'}
+    root=ET.Element('Config')
+    for name,value in values.items():ET.SubElement(root,name).text=value
+    fd=os.open(config/'config.xml',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+    with os.fdopen(fd,'wb') as output:ET.ElementTree(root).write(output,encoding='utf-8')
+
 def sqlite_check(data):
     with sqlite3.connect(f'file:{data / "chaptarr.db"}?mode=ro',uri=True) as db:
         rows=db.execute('SELECT Settings FROM Indexers').fetchall();assert len(rows)==2
@@ -30,7 +43,7 @@ def main():
     docker('build','-f','build-tools/fork-release/Dockerfile.smoke','-t','chaptarr-fork:smoke',ROOT)
     with tempfile.TemporaryDirectory(prefix='chaptarr-smoke-',dir=os.environ['RUNNER_TEMP']) as tmp:
         d=Path(tmp);config=d/'config';config.mkdir();output=d/'evidence';output.mkdir()
-        (config/'config.xml').write_text('<Config><BindAddress>127.0.0.1</BindAddress><Port>8789</Port><EnableSsl>False</EnableSsl><LaunchBrowser>False</LaunchBrowser><UpdateAutomatically>False</UpdateAutomatically><AuthenticationMethod>External</AuthenticationMethod><AuthenticationRequired>DisabledForLocalAddresses</AuthenticationRequired><LogLevel>Off</LogLevel><LogSql>False</LogSql><AnalyticsEnabled>False</AnalyticsEnabled></Config>')
+        write_config(config,8789)
         user=f'{os.getuid()}:{os.getgid()}'
         created=False
         try:

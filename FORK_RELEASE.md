@@ -46,15 +46,15 @@ URL next to the image on the public GHCR package page. No Discord membership,
 account request or private source offer is required for fork application source.
 
 Bundled dependencies retain their own licenses, not a blanket GPL relicensing.
-The inherited runtime installs Debian FFmpeg, PHP, gosu and SQLite, and bundles
-mp4v2 plus the checksum-pinned m4b-tool PHAR. Debian notices remain under
-/usr/share/doc; upstream component source links are in COPYRIGHT.md. Application
-source availability alone is NOT certification of all bundled binary obligations.
-Before enabling publication, review the exact built package inventory, FFmpeg build
-configuration and notices, verify corresponding source availability for those
-specific Debian/third-party versions and arrange durable access where required.
-This is an outstanding human publication gate; do not infer compliance merely
-from an image label or from upstream distribution. Do not remove license notices.
+The digest-pinned runtime is Ubuntu 24.04 (not Debian); its apt-installed FFmpeg,
+PHP, gosu and SQLite coexist with Alpine-built mp4v2/runtime libraries and the
+checksum-pinned m4b-tool PHAR. See [BUNDLED_SOURCE.md](BUNDLED_SOURCE.md) for the
+read-only exact-base/PHAR investigation, concrete missing notices/source access,
+MPL/GCC-runtime provenance gaps and the packaged LGPL Mp3Info dependency.
+Application source alone does not satisfy those separate obligations. The exact
+built apt inventory and corresponding source bundle remain unavailable before
+image execution. Publication is blocked on these specific deliverables, not
+merely a generic legal signoff. Do not remove license notices.
 
 ## Reproducible release flow
 
@@ -112,7 +112,7 @@ the tested ID; both tags must resolve to one digest. Pull-by-digest and label/ID
 readback are required. A source archive check is part of the smoke. Docker/CI
 execution was not performed locally; native checks are not container evidence.
 
-Pinned base images do not make this bit-for-bit reproducible: Debian package
+Pinned base images do not make this bit-for-bit reproducible: apt package
 repositories and NuGet resolution remain inherited moving inputs. Retain the
 exact built image digest and package inventory. No claim of reproducible binary
 hashes, supply-chain attestation or vulnerability-free dependencies is made.
@@ -154,5 +154,24 @@ https://docs.github.com/en/billing/concepts/product-billing/github-actions
 
 Local validation: python3 -m unittest discover -s build-tools/fork-release -p 'test_*.py'
 Workflow lint: actionlint .github/workflows/fork-release.yml
+
+Native regression (not a replacement for the container gate): build the backend
+and frontend above, copy _output/UI into _output/net10.0/UI, provide a local
+loopback-only connect guard and installed Playwright/Chromium, and run twice with
+different new output directories:
+
+    python3 build-tools/fork-release/native_smoke.py --runtime /ABS/runtime --guard /ABS/loopback-only.so --output /ABS/new-evidence
+
+Set HOME/TMPDIR/tool caches and PLAYWRIGHT_BROWSERS_PATH on the artifact volume;
+make dotnet/Node available and set NODE_PATH to the installed Playwright directory
+parent when it is not under this checkout's node_modules. Never use production
+config or keys. The native launcher and container launcher share write_config:
+a fresh random key is provisioned in a mode-0600 disposable config before startup,
+never printed, then removed with disposable data. This avoids racing the product's
+lazy default-key generation. API readiness validates the configured port and exact
+appData identity; missing/wrong keys must still return 401. It does not accept /ping
+as readiness or bypass API authentication. The native runner also checks key
+stability, process ownership/liveness, both clean exits, closed port and unchanged
+runtime hashes. Its loopback guard is a process-level precaution, not an OS sandbox.
 Native application tests do not exercise Docker build, GHCR authentication,
 registry immutability checks or the standard runner. Those remain real CI gates.

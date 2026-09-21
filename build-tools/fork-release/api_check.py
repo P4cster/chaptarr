@@ -21,27 +21,39 @@ OUTPUT=Path(os.environ.get('SMOKE_OUTPUT','/evidence'))
 FIXTURE=Path(os.environ.get('SMOKE_FIXTURE',str(HERE/'description-work.json')))
 ROOT=os.environ.get('SMOKE_EMPTY_ROOT','/tmp/fork-empty')
 TEXT='Synthetic metadata persistence text, authored for this test.'
-key=None
+key=''
 
 def api(path,method='GET',body=None,expected=None):
     req=urllib.request.Request(f'http://127.0.0.1:{PORT}/api/v1/'+path,method=method,headers={'X-Api-Key':key,'Content-Type':'application/json'},data=None if body is None else json.dumps(body).encode())
     try:
         with urllib.request.urlopen(req,timeout=30) as r:status,value=r.status,json.load(r)
-    except urllib.error.HTTPError as e:status,value=e.code,json.load(e)
+    except urllib.error.HTTPError as e:
+        status=e.code
+        try:value=json.load(e)
+        except json.JSONDecodeError:
+            raise AssertionError(f'API not ready or non-JSON error (HTTP {status})') from None
     assert status==expected if expected is not None else 200<=status<300, f'{method} {path}: unexpected status {status}'
     return value
 
 def ready():
     global key
     deadline=time.monotonic()+120
+    last='No API key yet'
     while time.monotonic()<deadline:
         try:
-            key=ET.parse(CONFIG/'config.xml').getroot().findtext('ApiKey')
+            config=ET.parse(CONFIG/'config.xml').getroot()
+            if config.findtext('Port')!=str(PORT):
+                raise RuntimeError('Disposable config port does not match requested API port')
+            key=config.findtext('ApiKey') or ''
             if key:
-                api('system/status');return
-        except (OSError,ET.ParseError,urllib.error.URLError,AssertionError):pass
+                status=api('system/status')
+                if status.get('appData')!=str(CONFIG):
+                    raise RuntimeError('API responded from an unexpected instance')
+                return
+        except (OSError,ET.ParseError,urllib.error.URLError,AssertionError,json.JSONDecodeError) as error:
+            last=str(error) if isinstance(error,AssertionError) else type(error).__name__
         time.sleep(.5)
-    raise TimeoutError('Application/API readiness failed')
+    raise TimeoutError('Application/API readiness failed: '+last)
 
 def fields(r):return {f['name']:f for f in r['fields']}
 
@@ -84,7 +96,7 @@ def metadata_initial():
     fixture=json.loads(FIXTURE.read_text());fixture['work']['description']=TEXT
     author={'author':{'id':'hc:85052','name':'Synthetic Author','sortName':'Author, Synthetic','slug':'synthetic-author','hardcoverAuthorId':'hc:85052','goodreadsAuthorId':'gr:4192148'},'books':[fixture['work']],'series':[],'pagination':{'page':1,'totalPages':1,'hasNext':False},'summary':{'totalBooks':1}}
     class Handler(http.server.BaseHTTPRequestHandler):
-        def log_message(self,*args):pass
+        def log_message(self,format,*args):pass
         def do_GET(self):
             payload=fixture if '/work/' in self.path else author if '/author' in self.path else None
             self.send_response(200 if payload else 404);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(payload or {}).encode())
@@ -119,6 +131,14 @@ def metadata_initial():
 
 def main():
     OUTPUT.mkdir(exist_ok=True,parents=True);ready()
+    # Successful readiness must not be an accidental authentication bypass.
+    for headers in ({},{'X-Api-Key':'deliberately-invalid-smoke-key'}):
+        request=urllib.request.Request(f'http://127.0.0.1:{PORT}/api/v1/system/status',headers=headers)
+        try:
+            with urllib.request.urlopen(request,timeout=10):
+                raise AssertionError('API accepted missing or invalid authentication')
+        except urllib.error.HTTPError as error:
+            assert error.code==401,'Unexpected unauthenticated API status'
     assert api('downloadclient')==[] and api('config/metadataprovider')['writeAudioTags']=='no'
     if sys.argv[1]=='initial':settings_initial();metadata_initial()
     elif sys.argv[1]=='restart':

@@ -25,7 +25,8 @@ def main():
     e=os.environ
     assert e.get('GITHUB_ACTIONS')=='true','Publication is CI-only'
     sha=e['EXPECTED_SHA'];version=e['RELEASE_VERSION']
-    tag_sha=subprocess.check_output(['git','rev-parse',f'refs/tags/{version}^{{commit}}'],text=True).strip()
+    validate(e['GITHUB_REPOSITORY'],e['GITHUB_REF'],e['GITHUB_SHA'],sha,version,False)
+    tag_sha=subprocess.check_output(['git','rev-parse','--verify',f'refs/tags/{version}^{{commit}}'],text=True).strip()
     tags=validate(e['GITHUB_REPOSITORY'],e['GITHUB_REF'],e['GITHUB_SHA'],sha,version,True,tag_sha)
     expected=inspect('chaptarr-fork:test')
     basic=base64.b64encode((e['GHCR_USER']+':'+e['GHCR_TOKEN']).encode()).decode()
@@ -45,7 +46,7 @@ def main():
             subprocess.run(['docker','tag','chaptarr-fork:test',target],check=True,env=env)
             subprocess.run(['docker','push',target],check=True,env=env)
             status,manifest,headers=registry_request(f'https://ghcr.io/v2/p4cster/chaptarr/manifests/{tag}',token)
-            assert status==200 and manifest['config']['digest']==expected
+            assert status==200 and manifest is not None and manifest['config']['digest']==expected
             digest=next(v for k,v in headers.items() if k.lower()=='docker-content-digest')
             digests.append(digest)
             subprocess.run(['docker','pull',IMAGE+'@'+digest],check=True,env=env)

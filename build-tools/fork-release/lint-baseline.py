@@ -1,6 +1,6 @@
 """Compare complete ESLint diagnostics against upstream with the same toolchain."""
 import json
-import os
+
 from pathlib import Path
 import subprocess
 import tarfile
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = 'fb1a55b2424206c1479f13b6a801a70ed2c14184'
 
 def lint(root):
-    command = [str(ROOT/'node_modules/.bin/eslint'), '--format', 'json', '--config', str(root/'.eslintrc'), 'frontend/']
+
     # Use the actual upstream script arguments, not a reduced file selection.
     import shlex
     script = json.loads((ROOT/'package.json').read_text())['scripts']['lint']
