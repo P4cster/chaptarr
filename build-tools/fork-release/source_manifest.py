@@ -3,7 +3,9 @@ import argparse
 import json
 from pathlib import Path
 from source_delivery import parse_dsc, sha256, verify_manifest, phar_files
-from app_notices import lock_entry
+from app_notices import lock_entry, validate_runtime
+from managed_sources import original_notices
+from phar_sources import archive_files
 
 HERE = Path(__file__).resolve().parent
 
@@ -39,6 +41,8 @@ def validate_materials(root, inventory):
     deps = json.loads((root / 'application/Chaptarr.deps.json').read_text())
     packages = {name for name, row in deps['libraries'].items() if row['type'] == 'package'}
     exact_names(nuget_rows, packages, 'NuGet')
+    if packages != set(notice_lock):
+        raise ValueError('Image package set differs from reviewed notice lock')
     nuget = {r['name']: r for r in nuget_rows}
     for row in nuget_rows:
         reviewed = lock_entry(notice_lock, row['name'], row['packageSha256'])
@@ -53,6 +57,24 @@ def validate_materials(root, inventory):
             raise ValueError('Managed source lock mismatch')
         if row['packageSha256'] != nuget[row['name']]['packageSha256'] or sha256(root / 'application' / (row['name'].split('/')[0] + '.tar.gz')) != row['sha256']:
             raise ValueError('Managed source/package identity changed')
+        prefix = row['name'].split('/')[0]
+        source_files = archive_files(root / 'application' / (prefix + '.tar.gz'))
+        originals = original_notices(source_files, expected.get('noticeScopes', []))
+        recorded = row.get('originalNoticeFiles', {})
+        expected_paths = {prefix + '-original-notices/' + n for n in originals}
+        if not originals or set(recorded) != expected_paths:
+            raise ValueError('Original source notice coverage mismatch')
+        for name, data in originals.items():
+            relative = prefix + '-original-notices/' + name
+            path = root / 'application' / relative
+            if path.read_bytes() != data or sha256(path) != recorded[relative]:
+                raise ValueError('Original source notice altered')
+        for item in expected.get('additionalSources', []):
+            if sha256(root / 'application' / item['file']) != item['sha256']:
+                raise ValueError('Additional source identity changed')
+        if 'provenanceFile' in expected:
+            if sha256(root / 'application' / expected['provenanceFile']) != expected['provenanceSha256']:
+                raise ValueError('Package provenance record altered')
     phar = json.loads((root / 'phar/manifest.json').read_text())
     source_lock = json.loads((HERE / 'source-lock.json').read_text())
     if sha256(root / 'phar/m4b-tool.phar') != source_lock[phar['binary']['url']]:
@@ -100,6 +122,7 @@ def main():
     if args.mode == 'verify' and args.runtime is None:
         raise ValueError('Verification requires actual image runtime bytes')
     if args.runtime is not None:
+        validate_runtime(args.runtime)
         runtime_files = json.loads((args.root / 'application/runtime-files.json').read_text())
         verify_manifest(args.runtime, {'schema': 1, 'inventory': 'runtime', 'files': runtime_files}, 'runtime')
     if args.mode == 'create':

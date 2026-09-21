@@ -19,7 +19,33 @@ def lock_entry(lock, name, digest):
     return lock[name]
 
 
+def validate_runtime(runtime):
+    """Fail closed on provider creep or stale copied files, not just deps names."""
+    required = {'FluentMigrator.Runner.' + p + '/7.2.0' for p in ('Core', 'SQLite', 'Postgres')}
+    packages = set()
+    for dep in runtime.glob('*.deps.json'):
+        packages.update(n for n, row in json.loads(dep.read_text())['libraries'].items()
+                        if row['type'] == 'package')
+    if not required <= packages:
+        raise ValueError('Required pinned migration providers missing')
+    for name in packages:
+        lower = name.lower()
+        if (lower.startswith('fluentmigrator.runner') and name not in required or
+                lower.startswith('net.ibm.') or 'db2' in lower):
+            raise ValueError('Unwanted runtime dependency: ' + name)
+    allowed = {'FluentMigrator.Runner.' + p for p in ('Core', 'SQLite', 'Postgres')}
+    for path in runtime.rglob('*'):
+        if not path.is_file():
+            continue
+        name = path.name
+        if (name.startswith('FluentMigrator.Runner') and path.stem not in allowed or
+                'ibm.' in name.lower() or 'db2' in name.lower() or
+                name.lower().startswith('testconn') or 'clidriver' in path.relative_to(runtime).parts):
+            raise ValueError('Unwanted copied runtime file: ' + str(path.relative_to(runtime)))
+
+
 def capture(runtime, cache, output):
+    validate_runtime(runtime)
     lock = json.loads(Path(__file__).with_name('notice-lock.json').read_text())
     output.mkdir(parents=True, exist_ok=True)
     packages = {}
@@ -30,6 +56,8 @@ def capture(runtime, cache, output):
             if entry['type'] == 'package':
                 packages[name] = entry
     rows = []
+    if set(packages) != set(lock):
+        raise ValueError('Published package set differs from reviewed notice lock')
     for name, info in sorted(packages.items()):
         directory = cache / name.lower()
         spec = next(directory.glob('*.nuspec'))

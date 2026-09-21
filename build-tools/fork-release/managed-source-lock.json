@@ -12,5 +12,28 @@
     "reference": "db32a5642023b27c26af6ebd3b678271724a2fc5",
     "sha256": "30acca5b14e1e77e29563142d7302fae6f676805472b234c43e3458730707c1d",
     "packageSha256": "44cdc19b4ec7cda280318eb8262b89db1093dfdf41863fc0b32bf5fa8de474da"
+  },
+  {
+    "name": "Mono.Posix.NETStandard/5.20.1.34-servarr22",
+    "url": "https://codeload.github.com/mono/mono/tar.gz/feca91f7eb1b440a6520cf754370b98271339d1a",
+    "reference": "feca91f7eb1b440a6520cf754370b98271339d1a",
+    "sha256": "49265b237621781c02974ebc15d46e7b1d28adf16b566e4173efb9d4ac0d907c",
+    "packageSha256": "bef59a9514d33e5977bf0ea794fe3f7ee8ee9ef3385215d3d7e1a1dfe9977ea2",
+    "noticeScopes": [
+      "mcs/class/Mono.Posix/",
+      "support/",
+      "mono/eglib/"
+    ],
+    "additionalSources": [
+      {
+        "file": "Mono.Posix.NETStandard-servarr-build.tar.gz",
+        "url": "https://codeload.github.com/Servarr/Mono.Posix.NETStandard/tar.gz/c8d52015ae1fde4b9924aef4a75267871f999772",
+        "reference": "c8d52015ae1fde4b9924aef4a75267871f999772",
+        "sha256": "97cad8d32938ed2eb4852972ae2a4f4e1d17509bbe9e3ef964c10b1c81169449"
+      }
+    ],
+    "provenanceFile": "mono-servarr22-provenance.json",
+    "provenanceSha256": "4b8c15425408feb381a6991ff7d2a4bfdf5ddba04da1c0e582a11fe6891ab54c",
+    "basis": "Exact Servarr feed package-version provenance: InternalBuild 1577, BuildNumber 5.20.1.34-servarr22, SourceVersion c8d52015ae1fde4b9924aef4a75267871f999772. Its azure-pipelines.yml pins Mono 5.20.1.34; get_mono.sh applies the archived architecture patch. Upstream tag resolves to feca91f7eb1b440a6520cf754370b98271339d1a. Retain complete source archives, recipes, original global notices and all copyright/license-bearing source files in Mono.Posix/support/eglib; no invented blanket license for build scripts."
   }
 ]

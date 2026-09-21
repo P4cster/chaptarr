@@ -1,4 +1,1 @@
-[
-  "Net.IBM.Data.Db2/9.0.0.300 is actually shipped: its Lic_en.txt Redistributables paragraph requires an end-user agreement at least as protective as IBM's agreement. No authority to add those contractual restrictions to this GPL application, remove this dependency, or claim compatibility has been recorded.",
-  "Mono.Posix.NETStandard/5.20.1.34-servarr22: nuspec copyright and upstream Mono 5.20.1.34 license are retained, but the exact Servarr22 fork notice coverage is not established. Review this specific fork notice provenance before conveyance; generic SPDX/upstream text is not asserted as clearance."
-]
+[]

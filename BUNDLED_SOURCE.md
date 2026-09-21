@@ -1,8 +1,10 @@
-# Bundled source delivery — publication remains blocked
+# Bundled source delivery — exact-image acceptance pending
 
 ## Current packaging (supersedes the historical investigation below)
 
-This source-delivery slice preserves application feature/dependency code. It does
+This bounded slice removes only the redundant FluentMigrator.Runner umbrella
+reference; explicit SQLite/Postgres providers stay at 7.2.0, with Runner.Core
+7.2.0 supplied transitively. Application feature semantics are unchanged. It does
 not approve binary distribution. `publication-blockers.json` is enforced before
 image export/upload; source integrity success is not legal clearance. The exact
 new Docker image still requires nonpublishing Actions execution and independent
@@ -37,10 +39,10 @@ The source tree at `/usr/share/chaptarr/source/` contains:
   The supplied GPL-3.0 selection relies on the GPL version-selection provision,
   not a claim that its upstream header says GPL-3.0. Main m4b-tool is MIT, not
   every embedded vendor. Generated Composer/Box PHP is retained as actually shipped.
-- `application/`: published .deps.json, 89 exact linux-x64 package identities,
-  original nuspec and supplied notices (including IBM's explicitly named
-  Lic_en.txt), hash-pinned upstream notice supplements and documented provenance.
-  Unknown package versions or changed nupkg bytes fail closed via notice-lock.json.
+- `application/`: published .deps.json, 74 exact linux-x64 package identities,
+  original nuspec and supplied notices, hash-pinned upstream notice supplements
+  and documented provenance. IBM/Db2 and the umbrella are no longer included.
+  Unknown package sets, versions or changed nupkg bytes fail closed via notice-lock.json.
   Runtime file hashes bind this build's output to the image's actual `/app` bytes.
 - TagLibSharp-Lidarr 2.2.0.19 LGPL source revision
   a3fa86cabc7138a9bb00075c37778ffff34492d7: all 216 compiler-document hashes match
@@ -53,43 +55,76 @@ The source tree at `/usr/share/chaptarr/source/` contains:
   Verification rejects missing/extra/altered files, symlinks, empty component
   indexes, missing/duplicate package coverage and mismatched publication records.
 
-### IBM: bounded finding and proposed parent decision
+### Resolved package-specific conditions and verification boundaries
 
-Exact dependency chain: Chaptarr.Core -> FluentMigrator.Runner 7.2.0 ->
-FluentMigrator.Runner.Db2 7.2.0 -> Net.IBM.Data.Db2 9.0.0.300. The last package's
-buildTransitive target unconditionally copies clidriver and tools. Linux publish
-includes IBM.Data.Db2.dll, the Db2 runner, clidriver Windows/native support files
-and TestConn tooling. This is actual distributed material, not just cache presence.
-The IBM Lic_en.txt Redistributables paragraph requires, among other conditions,
-an end-user agreement at least as protective of IBM. Compatibility/authority has
-not been established. This is a publication blocker, NOT a proven GPL violation.
+The former chain Core -> Runner -> Runner.Db2 -> Net.IBM.Data.Db2 is no longer
+present. Removing only the umbrella reference removes 15 runtime packages:
+Runner itself; Runner.Db2/Firebird/Hana/MySql/Oracle/Redshift/Snowflake/SqlServer;
+Extensions.MySql/Oracle/Snowflake/SqlServer; FirebirdSql.Data.FirebirdClient;
+Net.IBM.Data.Db2. No package was added or upgraded. Extensions.Postgres remains.
+Fresh linux-x64 publish contains 220 files including UI, versus 358 before;
+138 removed files total 88,397,446 bytes, including clidriver and TestConn tools.
+No runtime files were manually deleted. Collectors and image verification reject
+unexpected provider packages and stale IBM/Db2/umbrella files. The old IBM
+contractual question is not reinterpreted or waived: those bytes are not conveyed
+by this narrowed package set. Historical evidence/notices remain in prior history.
 
-ConnectionStringFactory and MigrationController explicitly select SQLite or
-PostgreSQL; AddSQLite/AddPostgres are the registered migration processors. No
-Db2 or Marr use was found in Chaptarr C# source. Package presence does not mean
-Chaptarr supports every database offered by the all-provider migration package.
+Both real migration runners resolve their processors/generators and execute
+CREATE TABLE expressions in PreviewOnly mode from published binaries without
+NuGet fallback. The probe uses the application's registration/selection pattern
+and scans the actual Core migration assembly. SQLite uses SQLiteProcessor;
+PostgreSQL uses Postgres15_0Processor. Local full Core and real SQLite
+API/browser/two-refresh/restart smoke pass. PostgreSQL SERVER execution is not
+claimed: the positive check covers runner setup and SQL generation, not a live
+PostgreSQL database. Docker build runs the same binary-reference-only probe.
 
-Proposed, NOT IMPLEMENTED: remove the redundant all-provider
-FluentMigrator.Runner PackageReference from src/NzbDrone.Core/Chaptarr.Core.csproj,
-retaining existing explicit SQLite and Postgres 7.2.0 providers. Their existing
-Runner.Core 7.2.0 dependency supplies the core types already referenced by the
-compiled application. This is smaller than adding a new dependency or deleting
-individual output DLLs. Parent must approve this dependency change first.
-Static assembly inspection finds Core/SQLite/Postgres references, not the umbrella
-or IBM. A separate name-only startup hook observed the same migration assemblies
-through initial API/browser/two-refresh and restart workloads; IBM/Db2/umbrella
-were not loaded in either observed process. This is bounded workload evidence,
-not proof against every possible reflective/plugin path.
-It may remove other unused provider closures as well as Db2; enumerate the exact
-restore/publish delta, inspect assembly/dynamic loading and test both supported
-paths before accepting it. Current native startup/full Core results are for the
-UNCHANGED dependency graph, not an exclusion experiment. Do not delete DLLs from
-an otherwise inconsistent .deps.json or silently drop functionality.
+Exact Mono.Posix.NETStandard/5.20.1.34-servarr22 package SHA256:
+`bef59a9514d33e5977bf0ea794fe3f7ee8ee9ef3385215d3d7e1a1dfe9977ea2`.
+The Servarr Azure feed's package-version provenance identifies InternalBuild
+1577, build number 5.20.1.34-servarr22, repository Servarr/Mono.Posix.NETStandard,
+source commit `c8d52015ae1fde4b9924aef4a75267871f999772`. The original API record
+is retained as `mono-servarr22-provenance.json` and hash-bound in the source lock.
+That commit's azure-pipelines.yml pins Mono 5.20.1.34; get_mono.sh fetches that
+tag and applies its archived architecture patch. The tag resolves to upstream
+commit `feca91f7eb1b440a6520cf754370b98271339d1a`.
 
-A separate finite notice review remains: Mono.Posix.NETStandard
-5.20.1.34-servarr22 has an upstream Mono license supplement, but exact Servarr22
-fork notice coverage is not established by the nuspec's forwarding URL alone.
-Do not mislabel this as IBM being the only remaining publication condition.
+The image source collector retains BOTH complete checksum-pinned archives,
+including fork patch, native/managed build recipes and nuspec. It also retains
+original global license/patent/author notices and complete Mono.Posix, support
+and eglib source subtrees byte-for-byte, not just generic LICENSE/SPDX templates.
+This preserves file-level copyrights and permission text, including Jonathan
+Pryor and Novell notices absent from the nuspec. Validation checks exact original
+file coverage/bytes against the archived upstream source. The fork has no
+standalone LICENSE file; none is invented, nor is a blanket license assigned to
+its build scripts. Upstream's own mixed-license statement and file-specific
+notices are retained without relabeling the entire Mono tree MIT or GPL.
+This is documented package provenance/notice closure, not a reproducible binary
+build attestation or legal certification.
+
+The two former package-specific entries in publication-blockers.json are now
+resolved on those grounds. The fail-closed integrity/publication checks remain;
+independent review and the new exact-image CI/source-bundle checks below are
+still required before binary publication.
+
+### Finite next checks on the actual image (parent-owned)
+
+1. Review this exact SHA; run standard nonpublishing Actions with `publish=false`,
+   no image export/upload. Inspect the build-stage migration probe's concrete
+   SQLite/PostgreSQL SQL results and keep NU1902 visible.
+2. Build the complete final source stage: capture actual final dpkg inventory,
+   FFmpeg flags, runtime-notices.tar.gz and .NET notices BEFORE collector installs.
+   Historical local Ubuntu source material is reusable, not proof of this image.
+3. Require source-manifest create and smoke verify against the extracted actual
+   `/app`: exact 74-package lock, original notice coverage, all additional Mono
+   sources/provenance hashes, no IBM/Db2/umbrella artifacts or stale copied tools.
+4. Require full Core, media tools and complete actual-image API/Chromium,
+   two-refresh/restart/SQLite checks. Native passes do not substitute for these.
+5. Extract source without starting the app; compare source.tar.gz/revision.txt to
+   the exact commit, check complete notices and practical PHAR/TagLib replacement
+   instructions. Confirm source-stage completion fits standard-runner time/disk.
+6. Keep binary publication gated until independent review and those exact-image
+   results pass; verify durable public source directions adjacent to the eventual
+   image offer. No digest, image acceptance or public availability is claimed here.
 
 ### Source access, rebuilding and retention
 

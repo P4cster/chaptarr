@@ -55,12 +55,15 @@ for the current inventory, source extraction/rebuild/retention instructions and
 historical provenance. The manifest binds retained files to exact package and
 runtime bytes; short-lived Actions artifacts are not the source delivery method.
 
-Binary export/upload/publication remains fail-closed. IBM Db2 redistribution
-conditions are unresolved; a same-version all-provider-to-Core migration-package
-change is proposed for parent decision, not silently implemented. Exact Servarr22
-Mono.Posix notice coverage also requires bounded review. The final image still
-must run nonpublishing Actions and independent review; native evidence does not
-replace those gates. No dependency removal or legal compatibility is asserted.
+Binary export/upload/publication remains fail-closed. The redundant
+FluentMigrator.Runner umbrella reference has been removed; existing explicit
+SQLite/Postgres providers remain 7.2.0 and supply Runner.Core transitively.
+Fresh publish excludes IBM/Db2 and the other unused provider closures. Exact
+Servarr22 Mono.Posix provenance, source archives/patches and complete original
+notices are now retained and hash-verified; see BUNDLED_SOURCE.md for the basis
+and finite exact-image checks. Package-specific blockers are resolved, not waived.
+The final image still requires nonpublishing Actions and independent review;
+native evidence does not replace those gates or constitute legal certainty.
 
 ## Reproducible release flow
 

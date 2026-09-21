@@ -53,6 +53,10 @@ RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
 RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
     dotnet publish src/NzbDrone.Console/Chaptarr.Console.csproj -c Release -f net10.0 -r ${RUNTIME_ID} --self-contained false -o /app --no-restore /p:EnableWindowsTargeting=true /p:RunAnalyzersDuringBuild=false /p:RunCodeAnalysis=false /p:PublishSingleFile=false /p:WarningsNotAsErrors=NU1902 --nologo
 
+# Resolve and execute both real migration processors against published binaries.
+# Preview SQL is deliberate for PostgreSQL; the disposable smoke migrates SQLite.
+RUN sh build-tools/fork-release/migration-setup.sh /app /migration-check
+
 # Copy UI output and retain the actual managed/frontend dependency inputs.
 RUN mkdir -p /app/UI && cp -r _output/UI/* /app/UI/
 RUN apt-get update && apt-get install -y --no-install-recommends python3

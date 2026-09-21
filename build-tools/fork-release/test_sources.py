@@ -113,7 +113,8 @@ class SourceTests(unittest.TestCase):
             (root / 'publication-blockers.json').write_text('["synthetic unresolved condition"]')
             def invoke(mode):
                 with patch('sys.argv', ['source_manifest.py', mode, str(root), '--runtime', str(runtime)]), \
-                     patch.object(source_manifest, 'validate_materials'), contextlib.redirect_stdout(io.StringIO()) as out:
+                     patch.object(source_manifest, 'validate_materials'), \
+                     patch.object(source_manifest, 'validate_runtime'), contextlib.redirect_stdout(io.StringIO()) as out:
                     source_manifest.main()
                     return json.loads(out.getvalue())
             summary = invoke('create')
