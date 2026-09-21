@@ -1,0 +1,16 @@
+[
+  {
+    "name": "TagLibSharp-Lidarr/2.2.0.19",
+    "url": "https://codeload.github.com/lidarr/taglib-sharp/tar.gz/a3fa86cabc7138a9bb00075c37778ffff34492d7",
+    "reference": "a3fa86cabc7138a9bb00075c37778ffff34492d7",
+    "sha256": "1928b750b72202344b09dc79ecf7ac608d1bed89877ddfad50a8f5731c990d07",
+    "packageSha256": "4606511a1dcf04584bdc705943fa76356cb833548d7d2d0bb7f5d8d3e6838c96"
+  },
+  {
+    "name": "IPAddressRange/6.3.0",
+    "url": "https://codeload.github.com/jsakamoto/ipaddressrange/tar.gz/db32a5642023b27c26af6ebd3b678271724a2fc5",
+    "reference": "db32a5642023b27c26af6ebd3b678271724a2fc5",
+    "sha256": "30acca5b14e1e77e29563142d7302fae6f676805472b234c43e3458730707c1d",
+    "packageSha256": "44cdc19b4ec7cda280318eb8262b89db1093dfdf41863fc0b32bf5fa8de474da"
+  }
+]

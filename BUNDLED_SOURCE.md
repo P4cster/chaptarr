@@ -1,4 +1,137 @@
-# Bundled-source publication blockers (not a compliance certification)
+# Bundled source delivery — publication remains blocked
+
+## Current packaging (supersedes the historical investigation below)
+
+This source-delivery slice preserves application feature/dependency code. It does
+not approve binary distribution. `publication-blockers.json` is enforced before
+image export/upload; source integrity success is not legal clearance. The exact
+new Docker image still requires nonpublishing Actions execution and independent
+review. Native tests are not container tests.
+
+### Finite delivered materials
+
+Dockerfile.build now builds mp4v2 2.1.1 from revision
+f95da887c8579623c3c6df0445ec6efea93f1433, archive SHA256
+7a67993a82fbb9b472012f5df2309c7816e7d5ad62a636adcaa83a94317f83a8.
+It no longer copies the unproven Alpine/musl/GCC binary set. MPL-1.1 source,
+COPYING and the exact build recipe accompany the tools. No mp4v2 source patch.
+The resulting tools use Ubuntu native libraries, covered by the runtime inventory.
+
+The source tree at `/usr/share/chaptarr/source/` contains:
+
+- `source.tar.gz`, `revision.txt`: exact tracked GPL application source and build
+  scripts, not a working-directory dump. Existing attribution remains unchanged.
+- `runtime-packages.txt`, `ffmpeg-build.txt`: exact final Ubuntu binary/source
+  names and versions, build flags. Capture occurs BEFORE collector tools install.
+- `ubuntu/`: exact `.dsc`, orig/debian tarballs or patches, preserved build rules,
+  source identities, URLs, sizes and SHA256 members. A retained historical CI
+  inventory has been collected locally; it is not the new final image inventory.
+  The collector fails rather than silently substituting a newer source version.
+- `runtime-notices.tar.gz`: actual runtime `/usr/share/doc` and common licenses;
+  `dotnet/`: actual runtime LICENSE and ThirdPartyNotices. These are image-stage
+  outputs, not claimed produced by the local native test.
+- `mp4v2/`: preferred source, MPL notice and reproducible build script.
+- `phar/`: exact checksum-pinned m4b-tool 0.5.2 PHAR, 821 integrity-checked editable
+  PHP entries, source archives for 29 vendors, original notices and GPL/LGPL texts.
+  Mp3Info is LGPL-3.0; flac-php's original header says GPL without a version.
+  The supplied GPL-3.0 selection relies on the GPL version-selection provision,
+  not a claim that its upstream header says GPL-3.0. Main m4b-tool is MIT, not
+  every embedded vendor. Generated Composer/Box PHP is retained as actually shipped.
+- `application/`: published .deps.json, 89 exact linux-x64 package identities,
+  original nuspec and supplied notices (including IBM's explicitly named
+  Lic_en.txt), hash-pinned upstream notice supplements and documented provenance.
+  Unknown package versions or changed nupkg bytes fail closed via notice-lock.json.
+  Runtime file hashes bind this build's output to the image's actual `/app` bytes.
+- TagLibSharp-Lidarr 2.2.0.19 LGPL source revision
+  a3fa86cabc7138a9bb00075c37778ffff34492d7: all 216 compiler-document hashes match
+  after accounting for original CRLF. IPAddressRange 6.3.0 MPL-2.0 source is also
+  pinned and retained. Their package hashes are checked against actual publish.
+- `application/npm.json` and `npm-inputs.tar.gz`: actual frontend build-input
+  metadata plus editable node_modules/package.json/yarn.lock, including original
+  notices; not a claim that every build dependency ships in the minified UI.
+- `source-manifest.json`: complete retained-file hashes and exact runtime inventory.
+  Verification rejects missing/extra/altered files, symlinks, empty component
+  indexes, missing/duplicate package coverage and mismatched publication records.
+
+### IBM: bounded finding and proposed parent decision
+
+Exact dependency chain: Chaptarr.Core -> FluentMigrator.Runner 7.2.0 ->
+FluentMigrator.Runner.Db2 7.2.0 -> Net.IBM.Data.Db2 9.0.0.300. The last package's
+buildTransitive target unconditionally copies clidriver and tools. Linux publish
+includes IBM.Data.Db2.dll, the Db2 runner, clidriver Windows/native support files
+and TestConn tooling. This is actual distributed material, not just cache presence.
+The IBM Lic_en.txt Redistributables paragraph requires, among other conditions,
+an end-user agreement at least as protective of IBM. Compatibility/authority has
+not been established. This is a publication blocker, NOT a proven GPL violation.
+
+ConnectionStringFactory and MigrationController explicitly select SQLite or
+PostgreSQL; AddSQLite/AddPostgres are the registered migration processors. No
+Db2 or Marr use was found in Chaptarr C# source. Package presence does not mean
+Chaptarr supports every database offered by the all-provider migration package.
+
+Proposed, NOT IMPLEMENTED: remove the redundant all-provider
+FluentMigrator.Runner PackageReference from src/NzbDrone.Core/Chaptarr.Core.csproj,
+retaining existing explicit SQLite and Postgres 7.2.0 providers. Their existing
+Runner.Core 7.2.0 dependency supplies the core types already referenced by the
+compiled application. This is smaller than adding a new dependency or deleting
+individual output DLLs. Parent must approve this dependency change first.
+Static assembly inspection finds Core/SQLite/Postgres references, not the umbrella
+or IBM. A separate name-only startup hook observed the same migration assemblies
+through initial API/browser/two-refresh and restart workloads; IBM/Db2/umbrella
+were not loaded in either observed process. This is bounded workload evidence,
+not proof against every possible reflective/plugin path.
+It may remove other unused provider closures as well as Db2; enumerate the exact
+restore/publish delta, inspect assembly/dynamic loading and test both supported
+paths before accepting it. Current native startup/full Core results are for the
+UNCHANGED dependency graph, not an exclusion experiment. Do not delete DLLs from
+an otherwise inconsistent .deps.json or silently drop functionality.
+
+A separate finite notice review remains: Mono.Posix.NETStandard
+5.20.1.34-servarr22 has an upstream Mono license supplement, but exact Servarr22
+fork notice coverage is not established by the nuspec's forwarding URL alone.
+Do not mislabel this as IBM being the only remaining publication condition.
+
+### Source access, rebuilding and retention
+
+A recipient does not need to run Chaptarr or provide application credentials:
+
+    docker create --name chaptarr-source IMAGE@sha256:DIGEST
+    docker cp chaptarr-source:/usr/share/chaptarr/source ./chaptarr-source
+    docker rm chaptarr-source
+
+IMAGE/DIGEST mean the actual approved published image, not a value supplied by
+this unpublishing build. No current public image/digest is asserted here. Extract
+source.tar.gz, read Dockerfile.build and the source collectors; use .dsc members
+with dpkg-source -x and the enclosed debian/rules for Ubuntu components. Build
+mp4v2 with the enclosed build-mp4v2.sh. Extract editable-phar.tar.gz, edit PHP,
+and run `php -d phar.readonly=0 repack-phar.php phar/m4b-tool.phar TREE OUTPUT.phar`; the resulting
+PHAR may differ bytewise and is intentionally modifiable. Replace the PHAR in a
+user-controlled image. TagLib's separate DLL can similarly be rebuilt/replaced;
+application source/build instructions remain available for relinking. Nothing in
+this fork's terms restricts debugging modifications permitted by applicable LGPL.
+
+Before publication, put these directions and the immutable application commit
+URL next to the GHCR object-code offer. The complete source is co-delivered in
+the image, not dependent on seven-day CI artifacts or transient upstream URLs.
+Retain the source-bearing image/digest and an independently backed-up copy while
+binaries are offered; preserve applicable license-specific retention periods
+(including MPL-1.1 modification-source periods if modifications are later made).
+Do not remove the source layer to save registry space. A source-only mirror may
+be added by the authorized publisher, but no such upload occurred in this slice.
+
+Reproducibility means executable recipes with pinned application/component
+identities and fail-closed correspondence, not bit-identical global rebuilds:
+apt resolution, toolchains and external availability remain environmental inputs.
+Full Ubuntu source capture is a conservative bounded inventory policy; it is not
+a claim every permissive package requires source redistribution. Original notices,
+GPL/LGPL preferred source and replacement ability, MPL covered-file source, and
+IBM-specific contractual conditions must not be conflated.
+
+## Historical investigation at 0c67bef (retained for provenance)
+
+The following describes the previous Dockerfile and is superseded by the current
+packaging above. Its original missing-material findings must not be mistaken for
+claims that the new exact image has already passed CI.
 
 Read-only investigation of the digest-pinned inputs to Dockerfile.build; no Docker
 daemon, container execution, image publication or dependency changes were used.

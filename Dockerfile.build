@@ -5,8 +5,13 @@
 FROM node:20.11.1-bookworm-slim@sha256:357deca6eb61149534d32faaf5e4b2e4fa3549c2be610ee1019bf340ea8c51ec AS node
 RUN npm install -g yarn@1.22.19 --force
 
-###### mp4v2 stage ######
-FROM sandreas/mp4v2:2.1.1@sha256:c186cccc63b69a428be6a60359c29aff84bfacbd8597a4237038c7ccd7628a2d AS mp4v2
+###### mp4v2: build the same 2.1.1 tools from verified preferred source ######
+FROM mcr.microsoft.com/dotnet/sdk:10.0.401@sha256:2fa828c68761b1b8c23d7662dc134421b9d3b59fe1425fdbc80804e390cdb24d AS mp4v2
+RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ make python3 ca-certificates
+WORKDIR /mp4
+ADD --checksum=sha256:7a67993a82fbb9b472012f5df2309c7816e7d5ad62a636adcaa83a94317f83a8 https://codeload.github.com/enzo1982/mp4v2/tar.gz/f95da887c8579623c3c6df0445ec6efea93f1433 source.tar.gz
+COPY build-tools/fork-release/build-mp4v2.sh ./
+RUN mkdir work installed && sh build-mp4v2.sh source.tar.gz work installed
 
 ###### deps stage ######
 FROM mcr.microsoft.com/dotnet/sdk:10.0.401@sha256:2fa828c68761b1b8c23d7662dc134421b9d3b59fe1425fdbc80804e390cdb24d AS deps
@@ -48,11 +53,16 @@ RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
 RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
     dotnet publish src/NzbDrone.Console/Chaptarr.Console.csproj -c Release -f net10.0 -r ${RUNTIME_ID} --self-contained false -o /app --no-restore /p:EnableWindowsTargeting=true /p:RunAnalyzersDuringBuild=false /p:RunCodeAnalysis=false /p:PublishSingleFile=false /p:WarningsNotAsErrors=NU1902 --nologo
 
-# Copy UI output to final app directory
+# Copy UI output and retain the actual managed/frontend dependency inputs.
 RUN mkdir -p /app/UI && cp -r _output/UI/* /app/UI/
+RUN apt-get update && apt-get install -y --no-install-recommends python3
+RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
+    python3 build-tools/fork-release/app_notices.py /app /root/.nuget/packages /app-sources
+RUN node build-tools/fork-release/npm-notices.cjs node_modules /app-sources/npm.json && \
+    tar -czf /app-sources/npm-inputs.tar.gz node_modules package.json yarn.lock
 
 ###### runtime stage ######
-FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:6a94333d37514e385650a3c81a55e5350b67253dbe136e9cf17e499c35606a8c
+FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:6a94333d37514e385650a3c81a55e5350b67253dbe136e9cf17e499c35606a8c AS runtime
 ARG SOURCE_REVISION
 ARG RELEASE_VERSION
 LABEL org.opencontainers.image.source="https://github.com/P4cster/chaptarr" \
@@ -75,27 +85,11 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     sqlite3 --version; \
     rm -rf /var/lib/apt/lists/*
 
-# Copy pinned mp4v2 tools used by m4b-tool for chapter and tag writes. These
-# binaries are musl-linked, so keep their runtime libraries private.
-COPY --from=mp4v2 /usr/local/bin/mp4* /opt/mp4v2/bin/
-COPY --from=mp4v2 /usr/local/lib/libmp4v2* /opt/mp4v2/lib/
-COPY --from=mp4v2 /usr/lib/libstdc++.so.6* /usr/lib/libgcc_s.so.1 /opt/mp4v2/lib/
-COPY --from=mp4v2 /lib/ld-musl-*.so.1 /lib/
-COPY --from=mp4v2 /lib/ld-musl-*.so.1 /opt/mp4v2/lib/
-COPY --from=mp4v2 /lib/libc.musl-*.so.1 /opt/mp4v2/lib/
+# Native Ubuntu linkage eliminates unknown copied Alpine/musl/GCC binaries.
+COPY --from=mp4v2 /mp4/installed/opt/mp4v2/ /opt/mp4v2/
 RUN set -eux; \
-    for tool in /opt/mp4v2/bin/mp4*; do \
-        name="$(basename "$tool")"; \
-        printf '%s\n' \
-            '#!/bin/sh' \
-            'export LD_LIBRARY_PATH="/opt/mp4v2/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"' \
-            "exec /opt/mp4v2/bin/${name} \"\$@\"" \
-            > "/usr/local/bin/${name}"; \
-        chmod +x "/usr/local/bin/${name}"; \
-    done; \
-    mp4info --version; \
-    mp4tags --version; \
-    mp4chaps --version
+    for tool in /opt/mp4v2/bin/mp4*; do ln -s "$tool" "/usr/local/bin/$(basename "$tool")"; done; \
+    mp4info --version; mp4tags --version; mp4chaps --version
 
 # Download and install m4b-tool
 ARG M4B_TOOL_URL=https://github.com/sandreas/m4b-tool/releases/download/v0.5.2/m4b-tool.phar
@@ -119,3 +113,39 @@ RUN chmod -R 755 /app
 EXPOSE 8789
 ENTRYPOINT ["/entrypoint.sh"]
 CMD ["dotnet", "/app/Chaptarr.dll", "-nobrowser", "-data=/config"]
+
+# Snapshot BEFORE adding any source-collector tooling. This is the final runtime
+# package set, including inherited/upgraded packages and native mp4v2 dependencies.
+COPY build-tools/fork-release/media-smoke.sh /usr/share/doc/chaptarr/media-smoke.sh
+RUN dpkg-query -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' > /runtime-packages.txt && \
+    ffmpeg -version > /ffmpeg-build.txt && \
+    sh /usr/share/doc/chaptarr/media-smoke.sh && \
+    php /usr/local/bin/m4b-tool --version
+
+FROM runtime AS corresponding-source
+WORKDIR /source-tools
+COPY build-tools/fork-release/ ./
+COPY BUNDLED_SOURCE.md /bundle/BUNDLED_SOURCE.md
+COPY release-source/ /bundle/
+COPY --from=build /app-sources/ /bundle/application/
+COPY --from=mp4v2 /mp4/source.tar.gz /bundle/mp4v2/source.tar.gz
+COPY --from=mp4v2 /mp4/work/source/COPYING /bundle/mp4v2/COPYING
+COPY --from=mp4v2 /mp4/build-mp4v2.sh /bundle/mp4v2/build-mp4v2.sh
+# Notices are captured from runtime before Python/collector packages are added.
+RUN cp /runtime-packages.txt /ffmpeg-build.txt /bundle/ && \
+    cp /etc/os-release /bundle/os-release && \
+    cp -a /etc/apt /bundle/apt && \
+    tar -czf /bundle/runtime-notices.tar.gz /usr/share/doc /usr/share/common-licenses && \
+    mkdir -p /bundle/dotnet && \
+    cp /usr/share/dotnet/LICENSE.txt /usr/share/dotnet/ThirdPartyNotices.txt /bundle/dotnet/ && \
+    cp repack-phar.php publication-blockers.json /bundle/
+RUN apt-get update && apt-get install -y --no-install-recommends python3 ca-certificates
+RUN python3 ubuntu_sources.py /bundle/runtime-packages.txt /bundle/ubuntu
+RUN python3 phar_sources.py /bundle/phar && \
+    cmp /usr/local/bin/m4b-tool /bundle/phar/m4b-tool.phar
+RUN python3 managed_sources.py /bundle/application
+RUN python3 source_manifest.py create /bundle
+
+# Same tested runtime; collector packages are never copied into it.
+FROM runtime AS final
+COPY --from=corresponding-source /bundle/ /usr/share/chaptarr/source/

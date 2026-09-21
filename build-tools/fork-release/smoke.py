@@ -60,6 +60,18 @@ def main():
             docker('start',name);docker('exec',name,'mkdir','-p','/tmp/fork-empty')
             (evidence/'runtime-packages.txt').write_text(docker('exec',name,'dpkg-query','-W','-f=${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n')+'\n')
             (evidence/'ffmpeg-build.txt').write_text(docker('exec',name,'ffmpeg','-version')+'\n')
+            assert '--enable-nonfree' not in (evidence/'ffmpeg-build.txt').read_text()
+            # Verify retained bytes against THIS image, not the old CI inventory.
+            docker('cp',name+':/usr/share/chaptarr/source',d/'source-bundle')
+            docker('cp',name+':/app',d/'runtime')
+            result = subprocess.check_output([sys.executable, str(ROOT/'build-tools/fork-release/source_manifest.py'),
+                'verify', str(d/'source-bundle'), '--inventory', str(evidence/'runtime-packages.txt'),
+                '--runtime', str(d/'runtime')], text=True)
+            summary = json.loads(result)
+            assert summary['integrityPassed'] is True
+            (evidence/'source-check.json').write_text(json.dumps(summary, indent=2)+'\n')
+            (evidence/'media-tools.txt').write_text(docker('exec',name,'sh','/usr/share/doc/chaptarr/media-smoke.sh')+'\n')
+            assert 'm4b-tool 0.5.2' in docker('exec',name,'php','/usr/local/bin/m4b-tool','--version')
             def test(phase):
                 subprocess.run(['docker','run','--rm','--network','container:'+name,'--user',user,'--cap-drop','ALL','--security-opt','no-new-privileges','--shm-size','256m','--mount',f'type=bind,src={config},dst=/config,readonly','--mount',f'type=bind,src={output},dst=/evidence','chaptarr-fork:smoke',phase],check=True,timeout=600)
             test('initial')

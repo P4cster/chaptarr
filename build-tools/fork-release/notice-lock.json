@@ -1,0 +1,951 @@
+{
+  "Azure.Core/1.47.1": {
+    "packageSha256": "6094756c323d1fd96bea9ffd41c3961219e9303f1e3f2c713b7f52df654039a9",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/8c2fc694fca7dd1f6521f89bc4facfe0579e6a07/LICENSE.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa",
+        "size": 1076
+      },
+      {
+        "name": "NOTICE.txt",
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/8c2fc694fca7dd1f6521f89bc4facfe0579e6a07/NOTICE.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210",
+        "size": 13219
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Azure.Identity/1.14.2": {
+    "packageSha256": "3e919c190af3704cc3b539bae602e68d6aedf326afb2de1538a0e5afe36e2d0a",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/224d7260c8a9aef1694f85d29ab14ea71f45bd9f/LICENSE.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa",
+        "size": 1076
+      },
+      {
+        "name": "NOTICE.txt",
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/224d7260c8a9aef1694f85d29ab14ea71f45bd9f/NOTICE.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210",
+        "size": 13219
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "BouncyCastle.Cryptography/2.6.2": {
+    "packageSha256": "623936fb1fd171579c706390390711282898cf2c759a5167852e5ab82208f8cb",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Dapper/2.1.66": {
+    "packageSha256": "7b99ffc2700518f0d27b7d28410d1f6a75ebbc565861afaa0834931ed7d098fc",
+    "supplements": [
+      {
+        "name": "License.txt",
+        "url": "https://raw.githubusercontent.com/DapperLib/Dapper/bd4f75b512de3e00f2c2631d5309961a1ecfea23/License.txt",
+        "sha256": "9148ebecf47ce49421b0adc69192384b0619bcdc22c67b8bb30d26882b8a7db9",
+        "size": 584
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Diacritical.Net/1.0.5": {
+    "packageSha256": "6f563b6ff92784da9ea9dc9250c0d96630b61c7a328a167f5a939ad2d3a5804f",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/anth12/diacritical-dotnet/476b8303a8e1dd110d2627e5bddd5b8a60111513/LICENSE",
+        "sha256": "37a63283859430fc752bd0431f5ddf14431884522ef95a75f97e2db3b497bf9b",
+        "size": 1073
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "DryIoc.Microsoft.DependencyInjection/6.2.0": {
+    "packageSha256": "0b4e81d2d8f7a859155462f49127e57fcf00b38b7d4d16b0ffef8dd3965acf47",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "DryIoc.dll/5.4.3": {
+    "packageSha256": "aa4dec522890bb84f17641b822c7bc4a7e61de4579a7ac3ab7dc0cc3975273de",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Dynamitey/3.0.3": {
+    "packageSha256": "ebd0f26121aed6c8e9afc0eea595848b0715996f6f4f5f7b734d2f43b1fd935b",
+    "supplements": [
+      {
+        "name": "License.txt",
+        "url": "https://raw.githubusercontent.com/ekonbenefits/dynamitey/v3.0.3/License.txt",
+        "sha256": "21d13fbf1e5d78fef096300e22eb1b8f24342c6f0e859378d547e6d157e43ae4",
+        "size": 10300
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Equ/2.3.0": {
+    "packageSha256": "2cc1910b53eae917623e7c811230cfd7203b81eb07c6b5cf5dadf9de918696ac",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/thedmi/Equ/2.3.0/LICENSE.txt",
+        "sha256": "84b6b155f4267aedd02ab29a1c8ff15b1916393fbb7f2aecc3b755d5f5fb26b8",
+        "size": 1104
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FirebirdSql.Data.FirebirdClient/10.3.3": {
+    "packageSha256": "bf7ca3161572fc9c9b9e6603fb4f9f82d16b6cb8015918ab740906bc94143a2a",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Abstractions/7.2.0": {
+    "packageSha256": "f70a4daea37c7c7fa6bf720acca4cdce444db5c62f67dc68237641c2291e4d8a",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Extensions.MySql/7.2.0": {
+    "packageSha256": "8ad86a3996b1a67e8dda7d0a39b6e623fdb81ff9a346757b68c67305af9b0ad4",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Extensions.Oracle/7.2.0": {
+    "packageSha256": "9449824406f2e08780dbda3ff11fa7c6590477020529609b8c25839213c3dfc2",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Extensions.Postgres/7.2.0": {
+    "packageSha256": "2dcc53f4a09e8f1f1ef0b3751930929194f62b5860a7aefb0fca5162c437113b",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Extensions.Snowflake/7.2.0": {
+    "packageSha256": "350ce8bb502309cd994c128376ff7a5e93257a912f12ed3011c3b581203543e3",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Extensions.SqlServer/7.2.0": {
+    "packageSha256": "fd9e2446bb093233ab988d107f6601e99b739eb3dc8a68ad485496cd6727bb19",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.Core/7.2.0": {
+    "packageSha256": "f288072d3c60ab451e3ad1591307ce5534d41fbbf0ba0fa0b3029a676ecf5208",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.Db2/7.2.0": {
+    "packageSha256": "17164783c5550dff49350aa37fac7e4bb40379d41d8e55372709bb814e666d07",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.Firebird/7.2.0": {
+    "packageSha256": "c64c3f20a6fd1f6743b013aa84c749bca764d5f51e2042e22adade1d00dc6a91",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.Hana/7.2.0": {
+    "packageSha256": "4b12a294b1a207c40b805ae8122ab6b755b5486b5594671706d4c712b0a295ef",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.MySql/7.2.0": {
+    "packageSha256": "5eaf62acce10883a28fdac50a40caf7f76bea8ebca708b8ee3ef3b287cbeff4a",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.Oracle/7.2.0": {
+    "packageSha256": "a6f1628790d86ae888baf5101aa49935bd0e3340b38a40c6f4d0533d7a124071",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.Postgres/7.2.0": {
+    "packageSha256": "bcf15e0f0a2dacac9dbd5fe42b7ef6403546f599d8dbfde157d5be80f2edc7e7",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.Redshift/7.2.0": {
+    "packageSha256": "f5a92d4239b2a4e17656719d357d706ae96650a0c070e67adfe9893497be8d00",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.SQLite/7.2.0": {
+    "packageSha256": "79bbbae3d596baf04661e61e315903e5f2501d448942ea11048977ef29f09886",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.Snowflake/7.2.0": {
+    "packageSha256": "12b845f7591b9bbc41a9543155b19e20fe1b1c5691707a393aff6e4c4fbf16ac",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner.SqlServer/7.2.0": {
+    "packageSha256": "53d4792ddd2b2ff54ba4bed723a4dcd29d6a7f996236a31293d4ebef4aa69021",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator.Runner/7.2.0": {
+    "packageSha256": "01282e728f2f4ef522990fed1ba0cecbabce9bde3e6d68b31c108b0f9103818a",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentMigrator/7.2.0": {
+    "packageSha256": "d86fd00347e7aadb61c6386282ede7121e82a27655bdc2a09b985af9f309bcd5",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/fluentmigrator/fluentmigrator/ec46621640de573d86b7cdd9e62b50b512b6d8b8/LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "FluentValidation/9.5.4": {
+    "packageSha256": "86d2fc29b8c1b76ae7fb2fa7508738955072a5692c43e86c44ec4c043ce2e485",
+    "supplements": [
+      {
+        "name": "License.txt",
+        "url": "https://raw.githubusercontent.com/FluentValidation/FluentValidation/2744fffb96ca18813ec38b6cf3dd6c57181c263b/License.txt",
+        "sha256": "6d1d968fb225eca367cb7f0b8831ab012a35d92b547e945e17ef8e7b05c3e5cc",
+        "size": 10349
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "IPAddressRange/6.3.0": {
+    "packageSha256": "44cdc19b4ec7cda280318eb8262b89db1093dfdf41863fc0b32bf5fa8de474da",
+    "supplements": [],
+    "basis": "Original source archive notices retained by managed_sources.py with exact package hash."
+  },
+  "Ical.Net/5.2.0": {
+    "packageSha256": "a5f03671719a830fe6a46ac533438530c773ac1740df046cc4ada6eef3bac874",
+    "supplements": [
+      {
+        "name": "Ical.Net.Tests/contrib/libical/LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/ical-org/ical.net/c0b8ffa80f14578867776716b98ecafd9249731f/Ical.Net.Tests/contrib/libical/LICENSE.txt",
+        "sha256": "eec7a7873773425e594a9b73d0d79ada8e5c610c238396b3ead7ab3cebe5a25c",
+        "size": 1028
+      },
+      {
+        "name": "license.md",
+        "url": "https://raw.githubusercontent.com/ical-org/ical.net/c0b8ffa80f14578867776716b98ecafd9249731f/license.md",
+        "sha256": "fe4667af79d01506cfda6062136861426248a216bb84b39b76324afab70ea670",
+        "size": 1442
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "ImpromptuInterface/8.0.6": {
+    "packageSha256": "bb427c9fb4a1657fa5939697f5ca298f08329b94ed8254464fb42d3dd65e1de0",
+    "supplements": [
+      {
+        "name": "License.txt",
+        "url": "https://raw.githubusercontent.com/ekonbenefits/impromptu-interface/5e70e34f20ad443923a8caf2281a1b3df48b9b87/License.txt",
+        "sha256": "21d13fbf1e5d78fef096300e22eb1b8f24342c6f0e859378d547e6d157e43ae4",
+        "size": 10300
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "LazyCache/2.4.0": {
+    "packageSha256": "4c9a742bb3f75548d00d80f228bd1db6703a95a1ff10f86910ea4d240349ffe4",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/alastairtree/LazyCache/677ffbba2748b617ff58752021d65c4f46f54824/LICENSE",
+        "sha256": "66c2efbaa127795be2aff8971b82627ae7ab9ccdb7de23fa452d7d1e0857270c",
+        "size": 1079
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "MailKit/4.16.0": {
+    "packageSha256": "e32c85c6af292554c8800264c8061cb95dbefd98ab10d8144a4d4e483fe0288a",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/jstedfast/MailKit/4.16.0/LICENSE",
+        "sha256": "35b9fc9bfb7a201a6e0b9e3ce71b639a830a2347d4aea55a2b1affbc487a1fb3",
+        "size": 1093
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.AspNetCore.Authentication.OpenIdConnect/10.0.1": {
+    "packageSha256": "7cc2d55b8c72ded536a576ddfe15ff271c4244ed3678612e71c73bbaff6bf941",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.Bcl.AsyncInterfaces/8.0.0": {
+    "packageSha256": "f5a5a68b03092ab2abf68843d4a4aea25dfbcbe8dd0f13c625cb779b6fc1927c",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.Bcl.Cryptography/9.0.4": {
+    "packageSha256": "91cf7c1a17b637fc65d2bbaf6c3054606b459deb6f7cd20f44bc840a687c4676",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.Data.SqlClient/6.1.3": {
+    "packageSha256": "abeca28ac203e360ee9bcfa9053abd15c61a33034a933ae164864f76deda877f",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/dotnet/sqlclient/520041921f664a57e653360b42b7ffd0434824d0/LICENSE",
+        "sha256": "9fa73cb72fb654d029c9214f0e3eec32c301a0c23be71b50fe3910e61553fa34",
+        "size": 1177
+      },
+      {
+        "name": "NOTICE.txt",
+        "url": "https://raw.githubusercontent.com/dotnet/sqlclient/520041921f664a57e653360b42b7ffd0434824d0/NOTICE.txt",
+        "sha256": "db4e07b72af7b58c5a6cd39762fe757e7db7f9af4e67e8d6ecc05731dd7ff66c",
+        "size": 9334
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.Data.Sqlite.Core/10.0.1": {
+    "packageSha256": "aa5f9338fa5c3b9268a951a471a02f21337dc6d6ba603f267f32fe9c363963e5",
+    "supplements": [
+      {
+        "name": "LICENSE.TXT",
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/fad253f51b461736dfd3cd9c15977bb7493becef/LICENSE.TXT",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+        "size": 1115
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.Data.Sqlite/10.0.1": {
+    "packageSha256": "2e7bb962adb2e13f803adfd453b0873c5c4ddfe72d58e0db3d181b6fb6412202",
+    "supplements": [
+      {
+        "name": "LICENSE.TXT",
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/fad253f51b461736dfd3cd9c15977bb7493becef/LICENSE.TXT",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+        "size": 1115
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.Extensions.Hosting.WindowsServices/10.0.1": {
+    "packageSha256": "3efdcaa08cda32c03e289fa82ce557f9b6e7873f37782db7116be05709e6aa97",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.Identity.Client.Extensions.Msal/4.73.1": {
+    "packageSha256": "c1ce281c118a089840a8d2320f82e5ba0085be6ca25b9895cc660ff3c6e75aab",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/AzureAD/microsoft-authentication-library-for-dotnet/07f9c3bb0dcd32a69e7eaaa4cef9dca58fdd0495/LICENSE",
+        "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+        "size": 1073
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.Identity.Client/4.73.1": {
+    "packageSha256": "71de40aed0ef40ae20757f0cd061d012c0855a5aa9766ea5c6f68cdb23079217",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/AzureAD/microsoft-authentication-library-for-dotnet/07f9c3bb0dcd32a69e7eaaa4cef9dca58fdd0495/LICENSE",
+        "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+        "size": 1073
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.IdentityModel.Abstractions/8.0.1": {
+    "packageSha256": "ccf59429309f1a6e0c59c60f534dfb3737b3b0513583cb448a38d0930e62a282",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/e67b25be77532af9ba405670b34b4d263d505fde/LICENSE.txt",
+        "sha256": "cba03f5387b05405e56b688376421acae396136af4b5116738dc6e5160f87ddd",
+        "size": 1085
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.IdentityModel.JsonWebTokens/8.0.1": {
+    "packageSha256": "5eff4c5278dbeba537c5e47d76b39c497e67d838ce0882593cc3522a3587a3d6",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/e67b25be77532af9ba405670b34b4d263d505fde/LICENSE.txt",
+        "sha256": "cba03f5387b05405e56b688376421acae396136af4b5116738dc6e5160f87ddd",
+        "size": 1085
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.IdentityModel.Logging/8.0.1": {
+    "packageSha256": "15fc2b1ffd9e2d3e76d4aab0f91048a157f395337260caa558fdf3f93e96cb66",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/e67b25be77532af9ba405670b34b4d263d505fde/LICENSE.txt",
+        "sha256": "cba03f5387b05405e56b688376421acae396136af4b5116738dc6e5160f87ddd",
+        "size": 1085
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.IdentityModel.Protocols.OpenIdConnect/8.0.1": {
+    "packageSha256": "64729a671a844a4f8e5354854c51b1bd9ef5cdb7605aabf52fa113f7e7dd5d7d",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/e67b25be77532af9ba405670b34b4d263d505fde/LICENSE.txt",
+        "sha256": "cba03f5387b05405e56b688376421acae396136af4b5116738dc6e5160f87ddd",
+        "size": 1085
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.IdentityModel.Protocols/8.0.1": {
+    "packageSha256": "bf70c8a46eb27c84e8641a473a3b501d1a360615c60e813bd0456cea406dad18",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/e67b25be77532af9ba405670b34b4d263d505fde/LICENSE.txt",
+        "sha256": "cba03f5387b05405e56b688376421acae396136af4b5116738dc6e5160f87ddd",
+        "size": 1085
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.IdentityModel.Tokens/8.0.1": {
+    "packageSha256": "6de55b6d5432f3be0795791329aacf4d3e7fafb5d1d4d18703fe74cb05a9ed80",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/e67b25be77532af9ba405670b34b4d263d505fde/LICENSE.txt",
+        "sha256": "cba03f5387b05405e56b688376421acae396136af4b5116738dc6e5160f87ddd",
+        "size": 1085
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.OpenApi/1.6.25": {
+    "packageSha256": "63cfdbe6097e56d1c3e3c04eb274a7c881fd9dc8f2dc41afb332079fea63ccfe",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/Microsoft/OpenAPI.NET/0ba1965e28e950efcf657b61f01bd96707ce63fd/LICENSE",
+        "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b",
+        "size": 1116
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Microsoft.SqlServer.Server/1.0.0": {
+    "packageSha256": "9b1fe2a8798133003c525a2dd27e9815520ab14d53c7bab84ebbbb3128db1204",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/dotnet/sqlclient/v3.0.0/LICENSE",
+        "sha256": "9fa73cb72fb654d029c9214f0e3eec32c301a0c23be71b50fe3910e61553fa34",
+        "size": 1177
+      },
+      {
+        "name": "NOTICE.txt",
+        "url": "https://raw.githubusercontent.com/dotnet/sqlclient/v3.0.0/NOTICE.txt",
+        "sha256": "008bcf51af79e7fc49bbf869d692742df31f4ba0d0c6882f40fbf8a39e251a28",
+        "size": 9869
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "MimeKit/4.16.0": {
+    "packageSha256": "c96197566f841ef052b199551dd59d0fead5c1d7ffe611f1b147c931277601fa",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/jstedfast/MimeKit/4.16.0/LICENSE",
+        "sha256": "c613af70a219d1cafd732f2cefd4fca9f1462ac5696f8461108a7d643513f3bf",
+        "size": 1094
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Mono.Nat/3.0.0": {
+    "packageSha256": "287e3d475610fbc6bfaf3c3050fac4f364104e2f27c5073a6f4296cb2f939e9e",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Mono.Posix.NETStandard/5.20.1.34-servarr22": {
+    "packageSha256": "bef59a9514d33e5977bf0ea794fe3f7ee8ee9ef3385215d3d7e1a1dfe9977ea2",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/mono/mono/mono-5.20.1.34/LICENSE",
+        "sha256": "3b40a54878b5ac2767a764bd082f8772ab27c03b9da9c7328c4c4935725556f7",
+        "size": 73496
+      }
+    ],
+    "basis": "Upstream mono-5.20.1.34 license retained as supplemental reference, not proof of Servarr22 fork notices. Publication review required."
+  },
+  "MonoTorrent/3.0.2": {
+    "packageSha256": "4765c03424515407b598ecdc7165784a8f39910603536a5649639fadb5c08a0c",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "NLog.Extensions.Logging/5.2.3": {
+    "packageSha256": "8253e1ca055c4a3859aee3d03aec781eb19b7c069d979b2b9c64c74268927f5c",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/NLog/NLog.Extensions.Logging/53b4db4fd3fc198bb6741da4c627b5a1a5246765/LICENSE",
+        "sha256": "c25be2e28dcb98f726ecb89d86093897a16451405d975559f89692585398959f",
+        "size": 1287
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "NLog.Targets.Syslog/7.0.0": {
+    "packageSha256": "632e9112dd54c64745cfeb706b4cc9566eb7e581dc87b07ab7d3e38f91595197",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/luigiberrettini/NLog.Targets.Syslog/8187976cd29cb1baef5447163b1b305681576fad/LICENSE",
+        "sha256": "7ea19e26f3ca0fa0f32274fdcf7cc817215ae9dbb710a182b393d83b01c7cada",
+        "size": 1592
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "NLog/5.1.4": {
+    "packageSha256": "4230b86144adc919e8b63fe4aa2a8cc955e7e70bae5ddce13f09af96201b7884",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/NLog/NLog/v5.1.4/LICENSE.txt",
+        "sha256": "2a13126d61663a8caed2edd6980af345e0679bb81cb361f2d203d323cbf4b3e5",
+        "size": 1568
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Net.IBM.Data.Db2/9.0.0.300": {
+    "packageSha256": "a2b7a333d65b32d794c06798f494a48d4cf255103d98190deb72574b75dae318",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Newtonsoft.Json/13.0.4": {
+    "packageSha256": "f09081d457405baf35a973fa0c50d6bf272ed683f2568c5a620a49da952f6529",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "NodaTime/3.2.2": {
+    "packageSha256": "e19001c39f8c16183093dfe78f5a4ac7a433a6a8559830f147f3dcd5980fe548",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/nodatime/nodatime/e56daa2599a4d1917065c015bda923e7a352a236/LICENSE.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "size": 11358
+      },
+      {
+        "name": "NOTICE.txt",
+        "url": "https://raw.githubusercontent.com/nodatime/nodatime/e56daa2599a4d1917065c015bda923e7a352a236/NOTICE.txt",
+        "sha256": "b20873f8469e39d5d09bfbafa9ceb101d555cf8de61f8c2a31394161d3b4c6dd",
+        "size": 439
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Npgsql/10.0.1": {
+    "packageSha256": "71be33f961fdab29d2ea7e08e371734a289f58bce01f6e8700ffc39d9bec8da9",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/npgsql/npgsql/12d792ac2163596385152dcea5c68ba99769731f/LICENSE",
+        "sha256": "2e1d9cc6ed4eb7fe6fa82091846c06b4f58571a2c3b54777db6baeca10dd2d74",
+        "size": 903
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "PdfSharpCore/1.3.67": {
+    "packageSha256": "ebb4c8ae65c8b8d25c129921d7607f59e863b559b93d20618db4b0738f643584",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Polly.Contrib.WaitAndRetry/1.1.1": {
+    "packageSha256": "22727c21702c643011e01fd8cd60ae11645affa5dfe68074e3d5095244cea128",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/Polly-Contrib/Polly.Contrib.WaitAndRetry/7596d2dacf22d88bbd814bc49c28424fb6e921e9/LICENSE.txt",
+        "sha256": "175f324dd37b002cc6b87701850604cc8fb8e319eadfa618edd1e0efa6da43c7",
+        "size": 1521
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Polly.Core/8.6.5": {
+    "packageSha256": "9b5da86cd7cc65d590589a02685d371f9a846c50dda7d1527474c770822c0024",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Polly/8.6.5": {
+    "packageSha256": "d9845a72b3f76f70ba10109be4f8e0e9f41d1a3f9281b4de6961cdfe867577cb",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "RestSharp/113.0.0": {
+    "packageSha256": "b8d2ec10e95a1579168604f5b63754e0081d40398c4f8635ab6fafb20f0b8fea",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/restsharp/RestSharp/57284b9478a105ec07c9299cd9cf5a6c56350f07/LICENSE.txt",
+        "sha256": "0681ae0fe0a839cdede9c8015fe5ec96eb99412c9b6793e342c734329c46d6f0",
+        "size": 9211
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "ReusableTasks/4.0.0": {
+    "packageSha256": "f19eb041a3d0317645aaf4a2f562f98dd98b1e89672d0c199a61b4f8e5323dea",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "SQLitePCLRaw.bundle_e_sqlite3/3.0.2": {
+    "packageSha256": "9772ea6543f8895372309b81c6bd5560326bdbc56aa023d43e65d7e890b695d5",
+    "supplements": [
+      {
+        "name": "LICENSE.TXT",
+        "url": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/ca83fcd795385c6ac99b0f9680d000f27f35c1b4/LICENSE.TXT",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "size": 11358
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "SQLitePCLRaw.config.e_sqlite3/3.0.2": {
+    "packageSha256": "43cc22dab12a9c4d67e770d9d709da33c0ebe61fc189cd7f122cad2b75d0ceb5",
+    "supplements": [
+      {
+        "name": "LICENSE.TXT",
+        "url": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/ca83fcd795385c6ac99b0f9680d000f27f35c1b4/LICENSE.TXT",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "size": 11358
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "SQLitePCLRaw.core/3.0.2": {
+    "packageSha256": "00ad5873bf32918dc7d09ab520dab73b5c76efc0ad7161fb745f6178a856be7a",
+    "supplements": [
+      {
+        "name": "LICENSE.TXT",
+        "url": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/ca83fcd795385c6ac99b0f9680d000f27f35c1b4/LICENSE.TXT",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "size": 11358
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "SQLitePCLRaw.provider.e_sqlite3/3.0.2": {
+    "packageSha256": "2ce0f7f4fab1e7cb4c8cfe2e7388fc06fce19ec211168717f5ee5af08d5980f8",
+    "supplements": [
+      {
+        "name": "LICENSE.TXT",
+        "url": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/ca83fcd795385c6ac99b0f9680d000f27f35c1b4/LICENSE.TXT",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "size": 11358
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Sentry/6.0.0": {
+    "packageSha256": "05db6cb2a542dc00eeaa10fed872cd40f9ddae4c9aa9d686672f4f06616aefd0",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/getsentry/sentry-dotnet/7fceb6d2a2546a480a7112680596c7215e2ed356/LICENSE",
+        "sha256": "b1152cc6eae51c7e295212386c390b68de684acc77f2008f2f0680278c267dc3",
+        "size": 1063
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "SharpZipLib/1.4.2": {
+    "packageSha256": "fe0895aa2930a2b1b65caa9f37db8bca35125ebdf9cc1b99d855f6afc5ff5946",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/icsharpcode/SharpZipLib/33f64eb0f28cdd2b084cb822fcc224c7c5aba553/LICENSE.txt",
+        "sha256": "d7fbbc16f871bf24fa5624c7eaf945054b778985f32676dcacba41fddca61133",
+        "size": 1072
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "SixLabors.Fonts/1.0.0-beta17": {
+    "packageSha256": "2a71ddb859f987f9ad1c2a4214a83e648662e9f2a3cf61f6b2a4c8cf05c2a8e2",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/SixLabors/Fonts/eb8742818d6c5d85e5e3ea442cc3ae355375ef7b/LICENSE",
+        "sha256": "f38dc2765451fd2b19d7e0f47ed655f3a1cb889b28341ea6266efd75d8425a6f",
+        "size": 11339
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "SixLabors.ImageSharp/3.1.12": {
+    "packageSha256": "151f2fef8c383ffd4065d5b90115b4cbcce00ea2edbe1c5098bd422afebcc51d",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "SourceGear.sqlite3/3.50.4.2": {
+    "packageSha256": "36c6a1677956d4961732ae0d387e6733f121763574e6c6eb863b063488a76fe3",
+    "supplements": [
+      {
+        "name": "sqlite-copyright.html",
+        "url": "https://www.sqlite.org/copyright.html",
+        "sha256": "44ca9f793055c8e32fc65f65a4f5bcf813a33f5bdaaa084067dd617a4ed3cc70",
+        "size": 8351
+      }
+    ],
+    "basis": "Package README identifies SQLite version by first three version fields; SQLite publisher public-domain statement retained. No Apache label assigned to native SQLite."
+  },
+  "Swashbuckle.AspNetCore.Annotations/9.0.6": {
+    "packageSha256": "ee68256f80c14871e6af758bd33349fbe4304000f5871dbb90ebd7aad64d74ad",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/domaindrivendev/Swashbuckle.AspNetCore/1070368afe936b06bd4579053ea228f0fd7bce33/LICENSE",
+        "sha256": "c87a9ab2520595bc7c31343b5250e8f3779a65c6051612118b0accd200f24d07",
+        "size": 1081
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Swashbuckle.AspNetCore.Swagger/9.0.6": {
+    "packageSha256": "12cf98673e545dde3c1a8b48aac8c1c1e666250cc6ba15c0cf349d0ee98d245f",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/domaindrivendev/Swashbuckle.AspNetCore/1070368afe936b06bd4579053ea228f0fd7bce33/LICENSE",
+        "sha256": "c87a9ab2520595bc7c31343b5250e8f3779a65c6051612118b0accd200f24d07",
+        "size": 1081
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "Swashbuckle.AspNetCore.SwaggerGen/9.0.6": {
+    "packageSha256": "25436dbc815c3fd45abc01ffe647b926bdefaebd1852ca876ea5b8e77e3a54ae",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/domaindrivendev/Swashbuckle.AspNetCore/1070368afe936b06bd4579053ea228f0fd7bce33/LICENSE",
+        "sha256": "c87a9ab2520595bc7c31343b5250e8f3779a65c6051612118b0accd200f24d07",
+        "size": 1081
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "System.ClientModel/1.5.1": {
+    "packageSha256": "9f83c72ad8e6157a37eece7285f510f546df9d6a65a87a42fb0b2f947c5cb68c",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/dff2cf0fbd46dddeda03d0fcf46442a2fc6533ce/LICENSE.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa",
+        "size": 1076
+      },
+      {
+        "name": "NOTICE.txt",
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/dff2cf0fbd46dddeda03d0fcf46442a2fc6533ce/NOTICE.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210",
+        "size": 13219
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "System.Configuration.ConfigurationManager/10.0.1": {
+    "packageSha256": "5e65cbfffb6788ea78458897b3d1f335bc0e0e3c86616fdbb163b43ae5970311",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "System.IO.Abstractions/17.0.24": {
+    "packageSha256": "6eb12ea4019412ee9777088661cde10377fa9ea7852c3207b7896ebce69ab946",
+    "supplements": [
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/TestableIO/System.IO.Abstractions/96f9886a085510e686f14dcc1abca2cc0287bc5a/LICENSE",
+        "sha256": "9b4f46dc8e65bb14714479eb4de76b7a1e2e7f9eff7ab1eb0e9dea712f19b1ed",
+        "size": 1113
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "System.IdentityModel.Tokens.Jwt/8.0.1": {
+    "packageSha256": "856e1ff735acd1a7f13db70ca8203f1401af0596c115292e8083aeaecc289878",
+    "supplements": [
+      {
+        "name": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/e67b25be77532af9ba405670b34b4d263d505fde/LICENSE.txt",
+        "sha256": "cba03f5387b05405e56b688376421acae396136af4b5116738dc6e5160f87ddd",
+        "size": 1085
+      }
+    ],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "System.Memory.Data/8.0.1": {
+    "packageSha256": "7316192f44ebafa441a652a6102bfde0e46eca3ace33a241d03fc4c260528ac8",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "System.Security.Cryptography.ProtectedData/10.0.1": {
+    "packageSha256": "076b10e6b7eee1f44ecd40db8b4036ac73eadbb4039906b7939e8c7e913569d0",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "System.ServiceProcess.ServiceController/10.0.1": {
+    "packageSha256": "31530925b7cc8f209737a49d3a18a0b153e2687c869ebc17c67a3a676292ee82",
+    "supplements": [],
+    "basis": "Package-supplied notices and nuspec preserved; supplements from repository recorded by package, or matching version tag."
+  },
+  "TagLibSharp-Lidarr/2.2.0.19": {
+    "packageSha256": "4606511a1dcf04584bdc705943fa76356cb833548d7d2d0bb7f5d8d3e6838c96",
+    "supplements": [],
+    "basis": "Original source archive notices retained by managed_sources.py with exact package hash."
+  }
+}

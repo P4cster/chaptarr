@@ -83,6 +83,9 @@ jobs:
             RELEASE_VERSION=${{ inputs.version }}
       - name: Smoke exact loaded image in network-none namespace
         run: python3 build-tools/fork-release/smoke.py chaptarr-fork:test
+      - name: Refuse binary/source conveyance with unresolved material or license conditions
+        if: inputs.publish
+        run: python3 build-tools/fork-release/source_manifest.py publication release-evidence/source-check.json
       - name: Export the tested image, never rebuild for publication
         if: inputs.publish
         run: |

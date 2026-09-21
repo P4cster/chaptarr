@@ -46,15 +46,21 @@ URL next to the image on the public GHCR package page. No Discord membership,
 account request or private source offer is required for fork application source.
 
 Bundled dependencies retain their own licenses, not a blanket GPL relicensing.
-The digest-pinned runtime is Ubuntu 24.04 (not Debian); its apt-installed FFmpeg,
-PHP, gosu and SQLite coexist with Alpine-built mp4v2/runtime libraries and the
-checksum-pinned m4b-tool PHAR. See [BUNDLED_SOURCE.md](BUNDLED_SOURCE.md) for the
-read-only exact-base/PHAR investigation, concrete missing notices/source access,
-MPL/GCC-runtime provenance gaps and the packaged LGPL Mp3Info dependency.
-Application source alone does not satisfy those separate obligations. The exact
-built apt inventory and corresponding source bundle remain unavailable before
-image execution. Publication is blocked on these specific deliverables, not
-merely a generic legal signoff. Do not remove license notices.
+The digest-pinned runtime is Ubuntu 24.04 (not Debian). mp4v2 2.1.1 is now built
+from checksum-pinned source against Ubuntu rather than copied from the old
+Alpine binary image. Exact Ubuntu source packages, original managed/frontend
+notices, TagLib/IPAddressRange source and editable PHAR vendor source/repacking
+are collected into the image's source tree. See [BUNDLED_SOURCE.md](BUNDLED_SOURCE.md)
+for the current inventory, source extraction/rebuild/retention instructions and
+historical provenance. The manifest binds retained files to exact package and
+runtime bytes; short-lived Actions artifacts are not the source delivery method.
+
+Binary export/upload/publication remains fail-closed. IBM Db2 redistribution
+conditions are unresolved; a same-version all-provider-to-Core migration-package
+change is proposed for parent decision, not silently implemented. Exact Servarr22
+Mono.Posix notice coverage also requires bounded review. The final image still
+must run nonpublishing Actions and independent review; native evidence does not
+replace those gates. No dependency removal or legal compatibility is asserted.
 
 ## Reproducible release flow
 
