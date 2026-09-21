@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from source_delivery import parse_dsc, sha256, verify_manifest, phar_files
+from source_delivery import contained_path, parse_dsc, sha256, verify_manifest, phar_files
 from app_notices import lock_entry, validate_runtime
 from managed_sources import original_notices
 from phar_sources import archive_files
@@ -17,6 +17,8 @@ def exact_names(rows, expected, component):
 
 
 def validate_materials(root, inventory):
+    if root.is_symlink() or any(p.is_symlink() for p in root.rglob('*')):
+        raise ValueError('Unsafe source symlink')
     ubuntu = json.loads((root / 'ubuntu/sources.json').read_text())
     rows = [line.split('\t') for line in inventory.splitlines()]
     if not rows or any(len(row) != 4 or not all(row) for row in rows):
@@ -28,9 +30,9 @@ def validate_materials(root, inventory):
     for package in ubuntu['sources']:
         by_name = {Path(item['path']).name: item for item in package['files']}
         dsc = next(item for name, item in by_name.items() if name.endswith('.dsc'))
-        for name, checksum, size in parse_dsc((root / 'ubuntu' / dsc['path']).read_text(), package['name'], package['version']):
+        for name, checksum, size in parse_dsc(contained_path(root / 'ubuntu', dsc['path']).read_text(), package['name'], package['version']):
             item = by_name[name]
-            path = root / 'ubuntu' / item['path']
+            path = contained_path(root / 'ubuntu', item['path'])
             if sha256(path) != checksum or path.stat().st_size != size or not item['url'].startswith('https://'):
                 raise ValueError('Ubuntu source member mismatch')
     managed = json.loads((root / 'application/managed-sources.json').read_text())
@@ -49,7 +51,7 @@ def validate_materials(root, inventory):
         if len(row['supplements']) != len(reviewed['supplements']):
             raise ValueError('Missing original notice supplements')
         for actual, expected in zip(row['supplements'], reviewed['supplements']):
-            if actual['sha256'] != expected['sha256'] or sha256(root / 'application' / actual['path']) != expected['sha256']:
+            if actual['sha256'] != expected['sha256'] or sha256(contained_path(root / 'application', actual['path'])) != expected['sha256']:
                 raise ValueError('Altered original notice supplement')
     for row in managed:
         expected = next(r for r in managed_lock if r['name'] == row['name'])
@@ -66,7 +68,7 @@ def validate_materials(root, inventory):
             raise ValueError('Original source notice coverage mismatch')
         for name, data in originals.items():
             relative = prefix + '-original-notices/' + name
-            path = root / 'application' / relative
+            path = contained_path(root / 'application', relative)
             if path.read_bytes() != data or sha256(path) != recorded[relative]:
                 raise ValueError('Original source notice altered')
         for item in expected.get('additionalSources', []):
@@ -88,7 +90,7 @@ def validate_materials(root, inventory):
     for vendor in phar['vendors']:
         if vendor['sha256'] != source_lock[vendor['url']]:
             raise ValueError('PHAR source lock mismatch')
-        if not vendor['notices'] or sha256(root / 'phar' / vendor['archive']) != vendor['sha256']:
+        if not vendor['notices'] or sha256(contained_path(root / 'phar', vendor['archive'])) != vendor['sha256']:
             raise ValueError('PHAR source/notices missing')
     if sha256(root / 'mp4v2/source.tar.gz') != '7a67993a82fbb9b472012f5df2309c7816e7d5ad62a636adcaa83a94317f83a8':
         raise ValueError('mp4v2 source identity mismatch')

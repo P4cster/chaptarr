@@ -3,10 +3,10 @@ import argparse
 import hashlib
 import io
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import tarfile
-from source_delivery import download as fetch, phar_files
+from source_delivery import download as fetch, phar_files, safe_name
 
 
 def download(url, path, expected=None):
@@ -20,9 +20,20 @@ APP_REF = 'd0baca0b2e4f902920c07f380f0865acd8837fd5'
 
 
 def archive_files(path):
+    files = {}
     with tarfile.open(path) as archive:
-        return {m.name.split('/', 1)[1]: archive.extractfile(m).read()
-                for m in archive if m.isfile() and '/' in m.name}
+        for member in archive:
+            if member.isfile():
+                safe_name(member.name)
+                if '/' not in member.name:
+                    continue
+                name = str(PurePosixPath(safe_name(member.name.split('/', 1)[1])))
+                if name == '.':
+                    raise ValueError('Unsafe archive path')
+                if name in files:
+                    raise ValueError('Duplicate stripped archive path')
+                files[name] = archive.extractfile(member).read()
+    return files
 
 
 def capture(output):

@@ -9,8 +9,9 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
+import time
 import urllib.parse
-from source_delivery import download, parse_dsc, safe_name
+from source_delivery import DOWNLOAD_SECONDS, download, parse_dsc, safe_name
 
 
 def capture(name, version, output):
@@ -44,10 +45,16 @@ def capture(name, version, output):
         import urllib.error
         old = json.loads((target / 'record.json').read_text()) if (target / 'record.json').exists() else {'files': []}
         retained = next((f for f in old['files'] if Path(f['path']).name == filename), None)
+        deadline = time.monotonic() + DOWNLOAD_SECONDS
+        first_url = retained['url'] if retained else mirror
         try:
-            record = download(retained['url'] if retained else mirror, target / filename, expected)
+            record = download(first_url, target / filename, expected,
+                              expected_size=size, deadline=deadline)
         except (urllib.error.URLError, TimeoutError):
-            record = download(by_name[filename], target / filename, expected)
+            if first_url == by_name[filename]:
+                raise
+            record = download(by_name[filename], target / filename, expected,
+                              expected_size=size, deadline=deadline)
         if size is not None and record['size'] != size:
             raise ValueError('Source size mismatch')
         record['path'] = str((target / filename).relative_to(output))
