@@ -13,6 +13,25 @@ def download(url, path, expected=None):
     lock = json.loads(Path(__file__).with_name('source-lock.json').read_text())
     if url not in lock or (expected and expected != lock[url]):
         raise ValueError('Unreviewed source URL/checksum: ' + url)
+    static = {'https://www.gnu.org/licenses/gpl-3.0.txt': 'GPL-3.0.txt',
+              'https://www.gnu.org/licenses/lgpl-3.0.txt': 'LGPL-3.0.txt'}
+    if url in static:
+        # The URL remains provenance; these exact locked texts require no network.
+        source = Path(__file__).with_name('licenses') / static[url]
+        data = source.read_bytes()
+        if hashlib.sha256(data).hexdigest() != lock[url]:
+            raise ValueError('Static license checksum mismatch: ' + static[url])
+        path = Path(path)
+        if path.is_symlink():
+            raise ValueError('Invalid existing static license file')
+        if path.exists():
+            if path.read_bytes() != data:
+                raise ValueError('Existing static license checksum mismatch')
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open('xb') as stream:
+                stream.write(data)
+        return {'url': url, 'sha256': lock[url], 'size': len(data)}
     return fetch(url, path, lock[url])
 
 PHAR_SHA = 'a3ea9b81a4e8ce10ecc85c1fc712c982ba2622f2ed0318fb558dadfad4a590fa'
